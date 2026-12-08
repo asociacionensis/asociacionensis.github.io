@@ -34,10 +34,11 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // The /proyectos routes render placeholder copy and carry `noindex, follow`
-      // (see ProjectPage.astro). Listing them in the sitemap would contradict
-      // that directive, so they are kept out until the copy lands.
-      filter: (page) => !/\/proyectos\//.test(page),
+      // /proyectos/recreacion-historica still renders placeholder copy and
+      // carries `noindex, follow` (see ProjectPage.astro). Listing it in the
+      // sitemap would contradict that directive, so it stays out until its copy
+      // lands. The Sant Martí page is written, so it is listed.
+      filter: (page) => !/\/proyectos\/recreacion-historica/.test(page),
     }),
     icon({
       // Icons are inlined at build time and bundled locally: the build stays

@@ -1,0 +1,271 @@
+---
+/**
+ * Map of the sala, styled from the site tokens.
+ *
+ * MapLibre is imported only once the map scrolls into view, so the page pays
+ * nothing for it up front. Basemaps are CARTO's Positron/Dark Matter pair, the
+ * same ones mapcn uses by default, and follow the site theme.
+ */
+import { SALA } from '../config';
+// Page-scoped: frontmatter CSS lands only on the page that imports this
+// component. From a <script> Astro hoists it onto every page of the site.
+import 'maplibre-gl/dist/maplibre-gl.css';
+
+const { t } = Astro.locals.i18n;
+
+/** MapLibre's own UI strings. These keys are the library's, not ours. */
+const uiStrings = {
+  'AttributionControl.ToggleAttribution': t('sala.map.attributionToggle'),
+  'GeolocateControl.FindMyLocation': t('sala.map.locate'),
+  'GeolocateControl.LocationNotAvailable': t('sala.map.locationUnavailable'),
+  'Map.Title': t('sala.map.title'),
+  'Marker.Title': t('sala.map.markerTitle'),
+  'NavigationControl.ResetBearing': t('sala.map.resetBearing'),
+  'NavigationControl.ZoomIn': t('sala.map.zoomIn'),
+  'NavigationControl.ZoomOut': t('sala.map.zoomOut'),
+  'Popup.Close': t('sala.map.popupClose'),
+  'CooperativeGesturesHandler.WindowsHelpText': t('sala.map.cooperativeWindows'),
+  'CooperativeGesturesHandler.MacHelpText': t('sala.map.cooperativeMac'),
+  'CooperativeGesturesHandler.MobileHelpText': t('sala.map.cooperativeMobile'),
+};
+
+/** Popup copy. Built into DOM nodes client-side, never as HTML. */
+const popup = {
+  title: t('sala.map.markerTitle'),
+  lines: [SALA.address.venue, SALA.address.street, SALA.address.city],
+};
+---
+
+<div
+  data-sala-map
+  data-lat={SALA.coords.lat}
+  data-lng={SALA.coords.lng}
+  data-zoom={SALA.coords.zoom}
+  data-style-light={SALA.styles.light}
+  data-style-dark={SALA.styles.dark}
+  data-marker-color="#4c5c96"
+  data-locale={JSON.stringify(uiStrings)}
+  data-popup={JSON.stringify(popup)}
+  role="region"
+  aria-label={t('sala.where.mapLabel')}
+  class="relative aspect-[4/3] w-full overflow-hidden rounded-[5px] border-2 border-hairline bg-surface-raised sm:aspect-[3/2]"
+>
+  <p
+    data-sala-map-fallback
+    class="absolute inset-0 m-0 grid place-items-center bg-surface-raised px-[1.5em] text-center text-[0.95em] text-ink-muted"
+  >
+    {t('sala.where.mapFallback')}
+  </p>
+</div>
+
+<script>
+  // The worker is fetched separately from the main bundle. Without an explicit
+  // URL MapLibre looks for it beside its own chunk, where this bundler never
+  // puts it.
+  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+
+  const el = document.querySelector<HTMLElement>('[data-sala-map]');
+
+  if (el) {
+    const data = el.dataset;
+    const center: [number, number] = [Number(data.lng), Number(data.lat)];
+    const theme = () =>
+      document.documentElement.classList.contains('light') ? 'light' : 'dark';
+    const styleFor = (name: 'light' | 'dark') =>
+      name === 'light' ? data.styleLight! : data.styleDark!;
+
+    const init = async () => {
+      const maplibregl = await import('maplibre-gl');
+      maplibregl.setWorkerUrl(workerUrl);
+
+      const popupContent = JSON.parse(data.popup ?? '{}') as {
+        title: string;
+        lines: string[];
+      };
+
+      const map = new maplibregl.Map({
+        container: el,
+        style: styleFor(theme()),
+        center,
+        zoom: Number(data.zoom),
+        locale: JSON.parse(data.locale ?? '{}'),
+        attributionControl: { compact: true },
+        // Ctrl/⌘ + scroll, or two fingers on touch: the map never takes over
+        // the page's own scrolling.
+        cooperativeGestures: true,
+      });
+
+      // The map is up: drop the "could not load" cover. A style or tile failure
+      // never reaches here, so the message stays visible instead of an empty box.
+      map.once('load', () => {
+        el.querySelector('[data-sala-map-fallback]')?.classList.add('hidden');
+      });
+
+      map.addControl(
+        new maplibregl.NavigationControl({
+          showCompass: true,
+          visualizePitch: false,
+        }),
+        'top-right',
+      );
+      map.addControl(
+        new maplibregl.GeolocateControl({
+          trackUserLocation: false,
+          showAccuracyCircle: false,
+          fitBoundsOptions: { maxZoom: Number(data.zoom) },
+        }),
+        'top-right',
+      );
+
+      const node = document.createElement('div');
+      const title = document.createElement('p');
+      title.className = 'sala-map-popup-title';
+      title.textContent = popupContent.title;
+      node.append(title);
+      for (const line of popupContent.lines) {
+        const paragraph = document.createElement('p');
+        paragraph.className = 'sala-map-popup-line';
+        paragraph.textContent = line;
+        node.append(paragraph);
+      }
+
+      new maplibregl.Marker({ color: data.markerColor })
+        .setLngLat(center)
+        .setPopup(
+          new maplibregl.Popup({
+            offset: 20,
+            maxWidth: '18em',
+            closeOnClick: false,
+            // The map loads mid-scroll; moving focus into the popup would yank
+            // the caret out of the page the reader is on.
+            focusAfterOpen: false,
+          }).setDOMContent(node),
+        )
+        .addTo(map)
+        .togglePopup();
+
+      let active = theme();
+      new MutationObserver(() => {
+        const next = theme();
+        if (next === active) return;
+        active = next;
+        map.setStyle(styleFor(next));
+      }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class'],
+      });
+    };
+
+    // Load only when the map is about to become visible.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        init().catch((error: unknown) => {
+          console.warn('[map] MapLibre could not start.', error);
+        });
+      },
+      { rootMargin: '200px' },
+    );
+    observer.observe(el);
+  }
+</script>
+
+<style>
+  /* MapLibre ships its own chrome. These rules pull it back onto the site's
+     tokens; the runtime-created nodes need :global to be reachable. */
+  [data-sala-map] :global(.maplibregl-ctrl-group) {
+    background: var(--surface);
+    border: 2px solid var(--hairline);
+    border-radius: var(--radius-token);
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  [data-sala-map] :global(.maplibregl-ctrl-group button) {
+    background: transparent;
+  }
+
+  [data-sala-map] :global(.maplibregl-ctrl-group button + button) {
+    border-top: 1px solid var(--hairline);
+  }
+
+  [data-sala-map] :global(.maplibregl-ctrl-group button:hover) {
+    background: var(--hairline-strong-soft);
+  }
+
+  /* The control glyphs are black SVGs; invert them on the dark theme. */
+  [data-sala-map] :global(.maplibregl-ctrl-icon) {
+    filter: invert(1);
+  }
+
+  :global(.light) [data-sala-map] :global(.maplibregl-ctrl-icon) {
+    filter: none;
+  }
+
+  [data-sala-map] :global(.maplibregl-ctrl-attrib),
+  [data-sala-map] :global(.maplibregl-ctrl-attrib.maplibregl-compact) {
+    background-color: var(--surface);
+    border-radius: var(--radius-token);
+    color: var(--ink);
+  }
+
+  /* The library hard-codes rgba(0,0,0,.75); on the dark theme that is invisible,
+     and attribution is a licence condition, not decoration. */
+  [data-sala-map] :global(.maplibregl-ctrl-attrib a) {
+    color: var(--ink);
+  }
+
+  [data-sala-map] :global(.maplibregl-ctrl-attrib-button) {
+    background-color: transparent;
+    filter: invert(1);
+  }
+
+  :global(.light) [data-sala-map] :global(.maplibregl-ctrl-attrib-button) {
+    filter: none;
+  }
+
+  [data-sala-map] :global(.maplibregl-popup-content) {
+    background: var(--surface-raised);
+    border: 2px solid var(--hairline);
+    border-radius: var(--radius-token);
+    box-shadow: none;
+    color: var(--ink);
+    font-family: var(--font-body);
+    padding: 0.85em 1.1em;
+  }
+
+  [data-sala-map] :global(.maplibregl-popup-tip) {
+    border-top-color: var(--surface-raised);
+    border-bottom-color: var(--surface-raised);
+    border-left-color: var(--surface-raised);
+    border-right-color: var(--surface-raised);
+  }
+
+  [data-sala-map] :global(.maplibregl-popup-close-button) {
+    color: var(--ink-muted);
+    font-size: 1.25em;
+    padding: 0 0.4em;
+  }
+
+  [data-sala-map] :global(.maplibregl-popup-close-button:hover) {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  [data-sala-map] :global(.sala-map-popup-title) {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: 0 0 0.4em;
+    padding-right: 1.2em;
+    text-transform: uppercase;
+  }
+
+  [data-sala-map] :global(.sala-map-popup-line) {
+    color: var(--ink-muted);
+    font-size: 0.9em;
+    line-height: 1.4;
+    margin: 0;
+  }
+</style>

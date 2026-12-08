@@ -1,17 +1,139 @@
 ---
 import ProjectPage from '../../../components/pages/ProjectPage.astro';
-import { GROUPS } from '../../../config';
+import LocationMap from '../../../components/LocationMap.astro';
+import Icon from '../../../components/Icon.astro';
+import { GROUPS, SALA } from '../../../config';
 
 const keys = {
-    title: 'nav.artesMarciales',
-    tagline: 'groups.artes.tagline',
-    imageAlt: 'groups.artes.imageAlt',
-  };
-const sectionKeys = ['project.whatWeDo', 'project.howToJoin'];
+  title: 'nav.artesMarciales',
+  tagline: 'groups.artes.tagline',
+  imageAlt: 'groups.artes.imageAlt',
+};
+const sectionKeys = [
+  'sala.where.heading',
+  'sala.when.heading',
+  'sala.howToAttend.heading',
+  'sala.gear.heading',
+  'sala.fees.heading',
+];
 
-// Flip to true (and fill the named slots) once this page has real body copy.
-const ready = false;
+const { t } = Astro.locals.i18n;
 ---
 
 
-<ProjectPage group={GROUPS.santMarti} keys={keys} sectionKeys={sectionKeys} ready={ready} />
+<ProjectPage group={GROUPS.santMarti} keys={keys} sectionKeys={sectionKeys} ready>
+  <Fragment slot="section-sala.where.heading">
+    <p class="m-0 mb-[1.5em]">{t('sala.where.lead')}</p>
+
+    <div
+      class="grid gap-[1.5em] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start"
+    >
+      <div>
+        <address class="not-italic m-0 mb-[1em]">
+          <span
+            class="block font-heading text-[0.9em] font-bold tracking-[0.1em] uppercase"
+            >{SALA.address.venue}</span
+          >
+          <span class="block">{SALA.address.street}</span>
+          <span class="block">{SALA.address.city}</span>
+        </address>
+
+        <p class="m-0 mb-[1.25em]">{t('sala.where.entrance')}</p>
+
+        <h3 class="m-0 mb-[0.4em] text-[0.8em] text-ink-muted">
+          {t('sala.where.transportHeading')}
+        </h3>
+        <p class="m-0 mb-[1.25em] text-[0.95em]">
+          {t('sala.where.transport')}
+        </p>
+        <p class="m-0 text-[0.95em]">{t('sala.where.parking')}</p>
+      </div>
+
+      <div>
+        <LocationMap />
+        <p class="m-0 mt-[0.75em] text-[0.85em]">
+          <a
+            href={SALA.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-[0.5em]"
+          >
+            <Icon name="lucide:map-pin" class="size-[0.95em]" />
+            {t('sala.where.mapCaption')}
+            <span class="sr-only">{t('a11y.newTabNotice')}</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </Fragment>
+
+  <Fragment slot="section-sala.when.heading">
+    <dl class="m-0 grid gap-[0.75em] sm:grid-cols-2">
+      <div class="rounded-[5px] border-2 border-hairline p-[1em]">
+        <dt
+          class="font-heading text-[0.8em] tracking-[0.1em] text-ink-muted uppercase"
+        >
+          {t('sala.when.wednesday')}
+        </dt>
+        <dd class="m-0 mt-[0.3em] text-[1.2em]">
+          {t('sala.when.wednesdayTime')}
+        </dd>
+      </div>
+      <div class="rounded-[5px] border-2 border-hairline p-[1em]">
+        <dt
+          class="font-heading text-[0.8em] tracking-[0.1em] text-ink-muted uppercase"
+        >
+          {t('sala.when.saturday')}
+        </dt>
+        <dd class="m-0 mt-[0.3em] text-[1.2em]">
+          {t('sala.when.saturdayTime')}
+        </dd>
+      </div>
+    </dl>
+  </Fragment>
+
+  <Fragment slot="section-sala.howToAttend.heading">
+    <p class="m-0 mb-[1.25em]">{t('sala.howToAttend.lead')}</p>
+    <ul class="m-0 space-y-[0.6em]">
+      <li>{t('sala.howToAttend.door')}</li>
+      <li>{t('sala.howToAttend.alarm')}</li>
+      <li>{t('sala.howToAttend.tidy')}</li>
+      <li>{t('sala.howToAttend.showers')}</li>
+    </ul>
+  </Fragment>
+
+  <Fragment slot="section-sala.gear.heading">
+    <h3 class="m-0 mb-[0.4em] text-[0.8em] text-ink-muted">
+      {t('sala.gear.classLead')}
+    </h3>
+    <p class="m-0 mb-[1.5em]">{t('sala.gear.class')}</p>
+
+    <h3 class="m-0 mb-[0.4em] text-[0.8em] text-ink-muted">
+      {t('sala.gear.sparringLead')}
+    </h3>
+    <p class="m-0 mb-[1.5em]">{t('sala.gear.sparring')}</p>
+
+    <p
+      class="m-0 mb-[1.5em] rounded-[5px] border-l-4 border-accent bg-hairline-soft px-[1em] py-[0.85em] font-[600]"
+    >
+      {t('sala.gear.verdict')}
+    </p>
+
+    <p class="m-0 mb-[1em]">{t('sala.gear.loan')}</p>
+    <p class="m-0">{t('sala.gear.providers')}</p>
+  </Fragment>
+
+  <Fragment slot="section-sala.fees.heading">
+    <h3 class="m-0 mb-[0.6em] text-[0.9em]">
+      {t('sala.fees.insuranceHeading')}
+    </h3>
+    <p class="m-0 mb-[1em]">{t('sala.fees.insurance')}</p>
+    <p class="m-0 mb-[1em]">{t('sala.fees.insuranceOwn')}</p>
+    <p class="m-0 mb-[1.5em]">{t('sala.fees.insuranceCoedpi')}</p>
+
+    <p class="m-0 mb-[1em]">{t('sala.fees.free')}</p>
+    <p class="m-0 mb-[1em]">{t('sala.fees.contribution')}</p>
+    <p class="m-0 mb-[1em]">{t('sala.fees.donations')}</p>
+    <p class="m-0">{t('sala.fees.doubts')}</p>
+  </Fragment>
+</ProjectPage>

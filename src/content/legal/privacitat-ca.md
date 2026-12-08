@@ -3,7 +3,7 @@ title: Política de privadesa
 path: privacidad
 locale: ca
 description: "Quines dades personals recollim a asociacionensis.github.io, amb quina finalitat, amb quins tercers les compartim i com exercir els teus drets segons el RGPD i la LOPDGDD."
-updated: 2026-10-28
+updated: 2026-12-08
 ---
 
 L'Associació Ensis (en endavant, l'**Associació**) és una associació registrada a Catalunya, amb correu electrònic de contacte asociacionensis@gmail.com.
@@ -27,6 +27,7 @@ Recollim dades personals únicament si decideixes proporcionar-les:
 | Nom, correu electrònic i contingut del missatge | Formulari de contacte (proveïdor Tally) | Respondre la teva consulta |
 | Correu electrònic i telèfon | Quan ens escrius directament | Respondre la teva consulta |
 | Preferència de tema (clar o fosc) | `localStorage` del teu navegador | Recordar la teva elecció visual |
+| Adreça IP i dades tècniques de la petició | Mapa de la sala (MapLibre; rajoles servides per CARTO a partir de dades d'OpenStreetMap) | Servir les rajoles del mapa |
 
 No sol·licitem categories especials de dades personals (salut, orientació política, religió, etc.).
 
@@ -44,6 +45,7 @@ No venem ni cedim les teves dades. Només les compartim amb els proveïdors seg�
 - **Tally (tally.so)** — allotjament del formulari de contacte. Les dades s'envien des del teu navegador directament a Tally i des d'allí al nostre correu. Política de privadesa de Tally: <https://tally.so/privacy>.
 - **Meta Platforms (Instagram, Facebook, WhatsApp)** — només si decideixes seguir-nos o escriure'ns per aquestes plataformes, moment en què se'n apliquen les seves pròpies polítiques.
 - **GitHub, Inc.** — allotja aquest lloc estàtic mitjançant GitHub Pages. Cap dada introduïda al lloc no s'emmagatzema als seus servidors: només se serveixen fitxers públics.
+- **CARTO (basemaps.cartocdn.com)** — serveix les rajoles del mapa de la sala, elaborades amb dades d'OpenStreetMap. El mapa només es carrega quan et desplaces fins a ell; no fa servir galetes ni analítica, però la IP i l'agent d'usuari del teu navegador es transmeten per lliurar les imatges. Política de privadesa de CARTO: <https://carto.com/privacy>.
 
 ## Transferències internacionals
 
@@ -53,6 +55,7 @@ Alguns dels proveïdors anteriors poden estar situats fora de l'Espai Econòmic 
 
 - **Consultes rebudes pel formulari o correu:** les conservem mentre sigui necessari per atendre la teva sol·licitud i, després, durant el temps que exigeixi l'obligació legal de conservació o el termini de prescripció aplicable.
 - **Preferència de tema:** roman al teu navegador fins que la facis fora. Pots eliminar-la en qualsevol moment des de la configuració del lloc.
+- **Rajoles del mapa:** les peticions s'atenen i es descarten; no en conservem cap dada.
 
 ## Els teus drets
 

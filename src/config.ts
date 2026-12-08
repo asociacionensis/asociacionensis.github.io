@@ -55,6 +55,27 @@ export const GROUPS = {
   },
 } as const;
 
+/**
+ * Sala Sant Martí – Walpurgis training room. Everything here is untranslated
+ * data: the venue's proper name, its address, and the map that points at it.
+ */
+export const SALA = {
+  address: {
+    venue: 'Escola Brasil',
+    street: 'Carrer del Perú, 281',
+    city: '08020 Barcelona',
+  },
+  /** OpenStreetMap node for Carrer del Perú 281, from Nominatim. */
+  coords: { lat: 41.4150818, lng: 2.204662, zoom: 16 },
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=41.4150818%2C2.2046620',
+  /** CARTO basemaps: the pair mapcn uses by default. */
+  styles: {
+    light: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+    dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+  },
+} as const;
+
 /** Tally form used for the footer contact block. */
 export const TALLY_FORM_ID = 'gDqDA4';
 

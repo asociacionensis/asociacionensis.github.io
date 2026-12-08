@@ -96,6 +96,69 @@
     "howToJoin": "Cómo participar",
     "draft": "Esta sección está en preparación."
   },
+  "sala": {
+    "where": {
+      "heading": "Dónde estamos",
+      "lead": "Entrenamos en la Escola Brasil, en el barrio de Sant Martí de Barcelona.",
+      "entrance": "Entrada por la puerta amarilla.",
+      "transportHeading": "Transporte público",
+      "transport": "Metro: L2 (Sant Martí), L4 (Besòs). Tram: Sant Martí de Provençals. Bus: V29, H12, H14, B25.",
+      "parking": "Zona verde en frente de la sala, gratuita los fines de semana.",
+      "mapCaption": "Abrir en Google Maps",
+      "mapLabel": "Mapa con la ubicación de la sala de entrenamiento",
+      "mapFallback": "No se ha podido cargar el mapa. Usa el enlace de debajo para abrir la ubicación."
+    },
+    "map": {
+      "title": "Mapa de la sala",
+      "markerTitle": "Sala Sant Martí – Walpurgis",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "resetBearing": "Restablecer la orientación",
+      "locate": "Mostrar mi ubicación",
+      "locationUnavailable": "No se ha podido obtener tu ubicación.",
+      "popupClose": "Cerrar",
+      "attributionToggle": "Mostrar u ocultar la atribución del mapa",
+      "cooperativeWindows": "Usa Ctrl + rueda para hacer zoom en el mapa",
+      "cooperativeMac": "Usa ⌘ + rueda para hacer zoom en el mapa",
+      "cooperativeMobile": "Usa dos dedos para mover el mapa"
+    },
+    "when": {
+      "heading": "Horarios",
+      "wednesday": "Miércoles",
+      "wednesdayTime": "19:00 – 20:00",
+      "saturday": "Sábado",
+      "saturdayTime": "10:30 – 13:30"
+    },
+    "howToAttend": {
+      "heading": "Cómo asistir",
+      "lead": "De momento todo es bastante informal, pero hay unas cuantas normas que conviene conocer.",
+      "door": "La puerta exterior debe permanecer cerrada, porque nosotros estamos dentro. Sé puntual o avísanos para estar pendientes.",
+      "alarm": "El recinto tiene alarma, así que el encargado de la sala abre y cierra.",
+      "tidy": "Hay que dejar la sala tal y como la encontramos. Rogamos pulcritud.",
+      "showers": "Las duchas están fuera de servicio, pero hay un baño disponible para cambiarse."
+    },
+    "gear": {
+      "heading": "Equipación",
+      "classLead": "Para las clases necesitas:",
+      "class": "Careta de esgrima, chaqueta o gambesón, guantes, un simulador apropiado para HEMA, pantalón largo de deporte (o medias y pantalón de ¾: las piernas deben ir cubiertas) y calzado deportivo. El pectoral está altamente recomendado para mujeres.",
+      "sparringLead": "Para el asalto hay que añadir protecciones de:",
+      "sparring": "Nuca (protector occipital o cubre caretas completo), brazos (coderas y antebrazos), piernas (rodilleras y espinilleras), entrepierna (coquilla) y cuello (gorjal).",
+      "verdict": "En caso de duda, los responsables de la sala deciden si la equipación es adecuada. La seguridad es innegociable.",
+      "loan": "No tenemos mucho material de préstamo, pero intentaremos prestarte equipamiento personal en la medida de lo posible. Consúltanos y buscaremos una solución.",
+      "providers": "También te ayudamos a elegir material: contamos con acuerdos y conocemos proveedores de confianza."
+    },
+    "fees": {
+      "heading": "Seguro y cuota",
+      "insuranceHeading": "Seguro de accidentes",
+      "insurance": "La asociación tiene todos los seguros, obligatorios y no obligatorios, tanto de la sala como de los instructores. Por el bien de todos, tú también necesitas uno.",
+      "insuranceOwn": "Puede que ya lo tengas por otra actividad que realices, o que te cubra una póliza que ya tengas contratada, como la del hogar. En ese caso firmarás una declaración responsable de que está en vigor y de que asumes su cobertura.",
+      "insuranceCoedpi": "Si no dispones de seguro propio, lo gestionamos con COEDPI por 40 € al año.",
+      "free": "La actividad no tiene matrícula ni cuota deportiva: participar es gratuito.",
+      "contribution": "Ahora bien, la asociación tiene gastos fijos (alquiler de la sala, seguros, material de préstamo, burocracia) que cubrimos entre todas las personas del grupo con una aportación mensual de 9 € destinada en exclusiva a esos gastos.",
+      "donations": "Cualquier donación adicional es bienvenida y ayuda a mejorar el material y la actividad.",
+      "doubts": "Si te queda alguna duda, escríbenos y te ayudamos."
+    }
+  },
   "notFound": {
     "pageTitle": "Página no encontrada — Asociación Ensis",
     "heading": "Página no encontrada",

@@ -96,6 +96,69 @@
     "howToJoin": "Com participar",
     "draft": "Aquesta secció està en preparació."
   },
+  "sala": {
+    "where": {
+      "heading": "On som",
+      "lead": "Entrenem a l’Escola Brasil, al barri de Sant Martí de Barcelona.",
+      "entrance": "Entrada per la porta groga.",
+      "transportHeading": "Transport públic",
+      "transport": "Metro: L2 (Sant Martí), L4 (Besòs). Tram: Sant Martí de Provençals. Autobús: V29, H12, H14, B25.",
+      "parking": "Zona verda davant de la sala, gratuïta els caps de setmana.",
+      "mapCaption": "Obre al Google Maps",
+      "mapLabel": "Mapa amb la ubicació de la sala d’entrenament",
+      "mapFallback": "No s’ha pogut carregar el mapa. Fes servir l’enllaç de sota per obrir la ubicació."
+    },
+    "map": {
+      "title": "Mapa de la sala",
+      "markerTitle": "Sala Sant Martí – Walpurgis",
+      "zoomIn": "Apropa",
+      "zoomOut": "Allunya",
+      "resetBearing": "Restableix l’orientació",
+      "locate": "Mostra la meva ubicació",
+      "locationUnavailable": "No s’ha pogut obtenir la teva ubicació.",
+      "popupClose": "Tanca",
+      "attributionToggle": "Mostra o amaga l’atribució del mapa",
+      "cooperativeWindows": "Fes servir Ctrl + roda per fer zoom al mapa",
+      "cooperativeMac": "Fes servir ⌘ + roda per fer zoom al mapa",
+      "cooperativeMobile": "Fes servir dos dits per moure el mapa"
+    },
+    "when": {
+      "heading": "Horaris",
+      "wednesday": "Dimecres",
+      "wednesdayTime": "19:00 – 20:00",
+      "saturday": "Dissabte",
+      "saturdayTime": "10:30 – 13:30"
+    },
+    "howToAttend": {
+      "heading": "Com assistir",
+      "lead": "De moment tot és força informal, però hi ha unes quantes normes que val la pena conèixer.",
+      "door": "La porta exterior ha de romandre tancada, perquè nosaltres som a dins. Sigues puntual o avisa’ns per estar atents.",
+      "alarm": "El recinte té alarma, així que l’encarregat de la sala obre i tanca.",
+      "tidy": "Cal deixar la sala tal com l’hem trobada. Us demanem pulcritud.",
+      "showers": "Les dutxes estan espatllades, però hi ha un lavabo disponible per canviar-se."
+    },
+    "gear": {
+      "heading": "Equipament",
+      "classLead": "Per a les classes necessites:",
+      "class": "Careta d’esgrima, jaqueta o gambesó, guants, un simulador adequat per a HEMA, pantaló llarg d’esport (o mitges i pantaló de ¾: les cames han d’anar cobertes) i calçat esportiu. El protector pectoral està altament recomanat per a les dones.",
+      "sparringLead": "Per a l’assalt cal afegir proteccions de:",
+      "sparring": "Clatell (protector occipital o cobrecaretes complet), braços (colzeres i avantbraços), cames (genolleres i espinilleres), engonal (coquilla) i coll (gorjal).",
+      "verdict": "En cas de dubte, els responsables de la sala decideixen si l’equipament és adequat. La seguretat no es negocia.",
+      "loan": "No tenim gaire material de préstec, però intentarem deixar-te equipament personal sempre que puguem. Pregunta’ns i hi buscarem solució.",
+      "providers": "També t’ajudem a triar material: tenim acords i coneixem proveïdors de confiança."
+    },
+    "fees": {
+      "heading": "Assegurança i quota",
+      "insuranceHeading": "Assegurança d’accidents",
+      "insurance": "L’associació té totes les assegurances, obligatòries i no obligatòries, tant de la sala com dels instructors. Pel bé de tothom, tu també necessites una.",
+      "insuranceOwn": "Potser ja la tens per una altra activitat que facis, o et cobreix una pòlissa que ja tinguis contractada, com la de la llar. En aquest cas signaràs una declaració responsable que està en vigor i que n’assumeixes la cobertura.",
+      "insuranceCoedpi": "Si no disposes d’assegurança pròpia, la gestionem amb COEDPI per 40 € l’any.",
+      "free": "L’activitat no té matrícula ni quota esportiva: participar-hi és gratuït.",
+      "contribution": "Ara bé, l’associació té despeses fixes (lloguer de la sala, assegurances, material de préstec, burocràcia) que cobrim entre totes les persones del grup amb una aportació mensual de 9 € destinada exclusivament a aquestes despeses.",
+      "donations": "Qualsevol donació addicional és benvinguda i ajuda a millorar el material i l’activitat.",
+      "doubts": "Si tens qualsevol dubte, escriu-nos i t’ajudem."
+    }
+  },
   "notFound": {
     "pageTitle": "Pàgina no trobada — Asociación Ensis",
     "heading": "Pàgina no trobada",
