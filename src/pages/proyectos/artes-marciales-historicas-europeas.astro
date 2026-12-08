@@ -68,17 +68,7 @@ const { t } = Astro.locals.i18n;
   </Fragment>
 
   <Fragment slot="section-sala.when.heading">
-    <dl class="m-0 grid gap-[0.75em] sm:grid-cols-2">
-      <div class="rounded-[5px] border-2 border-hairline p-[1em]">
-        <dt
-          class="font-heading text-[0.8em] tracking-[0.1em] text-ink-muted uppercase"
-        >
-          {t('sala.when.wednesday')}
-        </dt>
-        <dd class="m-0 mt-[0.3em] text-[1.2em]">
-          {t('sala.when.wednesdayTime')}
-        </dd>
-      </div>
+    <dl class="m-0 max-w-[22em]">
       <div class="rounded-[5px] border-2 border-hairline p-[1em]">
         <dt
           class="font-heading text-[0.8em] tracking-[0.1em] text-ink-muted uppercase"

@@ -111,6 +111,8 @@
     "map": {
       "title": "Mapa de la sala",
       "markerTitle": "Sala Sant Martí – Walpurgis",
+      "metro": "Metro",
+      "tram": "Tram",
       "zoomIn": "Acercar",
       "zoomOut": "Alejar",
       "resetBearing": "Restablecer la orientación",
@@ -124,8 +126,6 @@
     },
     "when": {
       "heading": "Horarios",
-      "wednesday": "Miércoles",
-      "wednesdayTime": "19:00 – 20:00",
       "saturday": "Sábado",
       "saturdayTime": "10:30 – 13:30"
     },
