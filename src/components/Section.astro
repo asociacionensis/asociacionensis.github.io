@@ -1,6 +1,6 @@
 ---
 /** Chevron fill is driven by --edge-color so it tracks the theme. */
-type Tone = 'surface' | 'spotlight' | 'spotlight-alt';
+type Tone = 'surface' | 'spotlight';
 type Variant = 'base' | 'alt';
 
 interface Props {
@@ -25,7 +25,6 @@ const {
 const toneMap: Record<Tone, string> = {
   surface: 'bg-surface [--edge-color:var(--color-surface)]',
   spotlight: 'bg-spotlight [--edge-color:var(--color-spotlight)]',
-  'spotlight-alt': 'bg-spotlight-alt [--edge-color:var(--color-spotlight-alt)]',
 };
 ---
 

@@ -76,7 +76,6 @@
   --surface: #2e3141; /* $palette(bg) */
   --surface-raised: #353846; /* desaturate(lighten(bg,3),1.5) */
   --spotlight: #4c5c96; /* $palette(accent) */
-  --spotlight-alt: #45558d; /* saturate(darken(accent,3),1.5) */
   --accent: #4c5c96;
 
   --ink: #ffffff;
@@ -105,7 +104,6 @@
   --surface-raised: #ffffff;
   /* Accent cannot be a light-mode surface: ink on #4c5c96 is 2.01:1. */
   --spotlight: #e8eaf4;
-  --spotlight-alt: #dfe2f2;
   --accent: #4c5c96;
 
   --ink: #2e3141;
@@ -132,7 +130,6 @@
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-spotlight: var(--spotlight);
-  --color-spotlight-alt: var(--spotlight-alt);
   --color-accent: var(--accent);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
