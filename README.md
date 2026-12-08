@@ -117,6 +117,8 @@ El tema está basado en la plantilla
 
 ## Entornos
 
-La rama `main` publica el sitio en la raíz del dominio. La rama `develop`
-publica una vista previa bajo `/_dev/`: el build recibe `SITE_BASE=/_dev/` y
-todas las rutas y archivos públicos llevan ese prefijo.
+Solo la rama `main` publica, en la raíz del dominio, mediante GitHub Actions y
+GitHub Pages. No hay entorno de desarrollo en línea.
+
+Para ver los cambios antes de publicar, levanta el sitio en local con
+`npm run dev`. Para revisar el build final, usa `npm run build && npm run preview`.

@@ -31,7 +31,7 @@ const headings = sectionKeys.map((key) => t(key));
           {heading}
         </h2>
         {ready ? (
-          <slot name={`section-${heading}`} />
+          <slot name={`section-${sectionKeys[i]}`} />
         ) : (
           <p class="m-0 text-ink-muted">{t('project.draft')}</p>
         )}

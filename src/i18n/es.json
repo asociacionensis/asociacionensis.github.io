@@ -70,7 +70,9 @@
     "formTitle": "Formulario de contacto de Asociación Ensis",
     "pageTitle": "Contacto — Asociación Ensis",
     "channelsHeading": "Cómo contactarnos",
-    "formHeading": "Formulario de contacto"
+    "formHeading": "Formulario de contacto",
+    "loadForm": "Mostrar formulario",
+    "facebookLabel": "Asociación Ensis en Facebook"
   },
   "footer": {
     "copyright": "© {{year}} Asociación Ensis. Todos los derechos reservados",

@@ -10,16 +10,9 @@ import icon from 'astro-icon';
  */
 const LOCALES: ['es', 'ca'] = ['es', 'ca'];
 
-// GitHub Pages serves the dev environment from a subpath, so the build needs a
-// different `base` there. Production leaves this unset. Keeping it in config
-// (rather than hardcoding) is what makes `getRelativeLocaleUrl()` and every
-// asset URL respect the subpath instead of pointing back at the domain root.
-const BASE = process.env.SITE_BASE || '/';
-
 // https://astro.build/config
 export default defineConfig({
   site: 'https://asociacionensis.github.io',
-  base: BASE,
   // Org/user site served from the domain root: `build.format` is left at its
   // default ('directory') rather than restated here.
   trailingSlash: 'ignore',
