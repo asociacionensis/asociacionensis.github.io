@@ -65,10 +65,10 @@ export const SALA = {
     street: 'Carrer del Perú, 281',
     city: '08020 Barcelona',
   },
-  /** OpenStreetMap node for Carrer del Perú 281, from Nominatim. */
-  coords: { lat: 41.4150818, lng: 2.204662, zoom: 16 },
+  /** Carrer del Perú 283-291, from Nominatim: the school's main frontage. */
+  coords: { lat: 41.415428, lng: 2.205116, zoom: 17 },
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=41.4150818%2C2.2046620',
+    'https://www.google.com/maps/search/?api=1&query=41.415428%2C2.205116',
   /** CARTO basemaps: the pair mapcn uses by default. */
   styles: {
     light: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
