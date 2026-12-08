@@ -40,4 +40,6 @@ const headings = sectionKeys.map((key) => t(key));
   }
   {/* Forwarded to ProjectLayout, which renders it right before the join card. */}
   <slot name="pre-join" slot="pre-join" />
+  {/* Page-level overlays (fixed UI) still belong inside the layout's body. */}
+  <slot />
 </ProjectLayout>
