@@ -22,9 +22,18 @@ interface Props {
   seo?: { title: string; description: string };
   /** JSON-LD graph for this page. */
   structuredData?: Record<string, unknown>;
+  /** Set false when the page already offers the group's social links. */
+  socials?: boolean;
 }
 
-const { group, keys, noindex = false, seo, structuredData } = Astro.props;
+const {
+  group,
+  keys,
+  noindex = false,
+  seo,
+  structuredData,
+  socials: showSocials = true,
+} = Astro.props;
 
 const { t } = Astro.locals.i18n;
 
@@ -80,7 +89,7 @@ const socials = Object.entries(group.social);
   <slot />
 
   {
-    socials.length > 0 && (
+    showSocials && socials.length > 0 && (
       <Section tone="surface" variant="alt">
         <h2 class="heading-rule text-[1em] md:text-[1.2em]">
           {t('group.follow', { group: group.groupName })}
@@ -109,7 +118,7 @@ const socials = Object.entries(group.social);
 
   {
     group.joinUrl && (
-      <Section tone="spotlight" variant="base">
+      <Section tone="surface" variant="base">
         <JoinCard groupName={group.groupName} url={group.joinUrl} />
       </Section>
     )

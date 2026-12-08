@@ -84,6 +84,7 @@ const structuredData = {
   sectionKeys={sectionKeys}
   seo={seo}
   structuredData={structuredData}
+  socials={false}
   ready
 >
   <Fragment slot="hero-actions">
@@ -102,11 +103,13 @@ const structuredData = {
   </Fragment>
 
   <Fragment slot="hero-extra">
-    <div class="mt-[1.5em] border-t-2 border-hairline pt-[1.5em] text-left">
+    <div class="mt-[1.5em] border-t-2 border-hairline pt-[1.5em] text-center sm:text-left">
       <h2 class="mb-[0.5em] text-[1.1em]">{t('sala.trial.heading')}</h2>
-      <p class="m-0 mb-[1.25em] max-w-[48em]">{t('sala.trial.body')}</p>
+      <p class="m-0 mx-auto mb-[1.25em] max-w-[48em]">
+        {t('sala.trial.body')}
+      </p>
 
-      <div class="flex flex-wrap gap-[0.75em]">
+      <div class="flex flex-wrap justify-center gap-[0.75em] sm:justify-start">
         <a
           href={SOCIAL.whatsapp}
           target="_blank"
