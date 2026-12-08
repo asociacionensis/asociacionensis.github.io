@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:i18n": "node scripts/check-i18n-keys.mjs ca.json",
-    "test": "node --test tests/date.test.ts",
+    "test": "node --test tests/date.test.ts tests/events.test.ts",
     "verify": "npm run check:i18n && npm run check && npm test && npm run build"
   },
   "dependencies": {

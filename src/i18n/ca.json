@@ -70,7 +70,9 @@
     "formTitle": "Formulari de contacte de l’Asociació Ensis",
     "pageTitle": "Contacte — Asociación Ensis",
     "channelsHeading": "Com posar-te en contacte",
-    "formHeading": "Formulari de contacte"
+    "formHeading": "Formulari de contacte",
+    "loadForm": "Mostrar formulari",
+    "facebookLabel": "Asociació Ensis a Facebook"
   },
   "footer": {
     "copyright": "© {{year}} Asociación Ensis. Tots els drets reservats",

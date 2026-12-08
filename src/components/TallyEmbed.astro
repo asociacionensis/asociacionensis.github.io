@@ -14,18 +14,48 @@ const { t } = Astro.locals.i18n;
 
 
 <div class="mt-[2em]">
+  <button
+    type="button"
+    id="contact-form-load"
+    aria-controls="contact-form-embed"
+    class="inline-flex items-center gap-[0.6em] rounded-[5px] border-2 border-hairline px-[1.25em] py-[0.85em] font-heading text-[0.8em] font-bold uppercase tracking-[0.1em]"
+  >
+    {t('contact.loadForm')}
+  </button>
   <iframe
-    data-tally-src={src}
+    id="contact-form-embed"
+    data-form-src={src}
     title={t('contact.formTitle')}
     width="100%"
-    height="400"
     loading="lazy"
-    class="min-h-[400px] w-full border-0"
+    hidden
+    class="w-full border-0"
   ></iframe>
+  <noscript>
+    <a
+      href={`https://tally.so/r/${TALLY_FORM_ID}`}
+      class="border-b border-dotted border-ink-muted"
+    >
+      {t('contact.formHeading')}
+    </a>
+  </noscript>
 </div>
 
 <script is:inline src="https://tally.so/embed/js" defer></script>
 <script is:inline>
-  // Deferred scripts run before DOMContentLoaded, so the embed is ready by then.
-  window.addEventListener('DOMContentLoaded', () => window.Tally?.loadEmbeds());
+  // Tally loader (deferred above) finds nothing on page view: no data-tally-src yet.
+  {
+    const loadButton = document.getElementById('contact-form-load');
+    const formEmbed = document.getElementById('contact-form-embed');
+    loadButton?.addEventListener('click', () => {
+      if (!formEmbed) return;
+      const formSrc = formEmbed.getAttribute('data-form-src');
+      if (!formSrc) return;
+      formEmbed.src = formSrc;
+      formEmbed.setAttribute('data-tally-src', formSrc);
+      formEmbed.removeAttribute('hidden');
+      loadButton.hidden = true;
+      window.Tally?.loadEmbeds();
+    });
+  }
 </script>

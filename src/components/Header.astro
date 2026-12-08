@@ -24,7 +24,7 @@ const { banner = true } = Astro.props;
   <div class="mx-auto flex h-full max-w-[100em] items-center justify-between px-[1em] md:px-[1.25em]">
     <p
       id="site-title"
-      class="m-0 font-heading text-[0.8em] font-bold uppercase tracking-[0.1em] transition-opacity duration-200"
+      class="m-0 font-heading text-[0.8em] font-bold uppercase tracking-[0.1em] transition-[opacity,visibility] duration-200"
     >
       <a href={getRelativeLocaleUrl(locale, '/')} class="border-0">{SITE.name}</a>
     </p>
@@ -58,8 +58,8 @@ const { banner = true } = Astro.props;
       alt = next;
       header.classList.toggle('bg-transparent', alt);
       header.classList.toggle('bg-surface-raised/95', !alt);
-      title?.classList.toggle('invisible', alt);
       title?.classList.toggle('opacity-0', alt);
+      title?.classList.toggle('invisible', alt);
     };
 
     const update = () => setAlt(banner.getBoundingClientRect().bottom > header.offsetHeight);
@@ -76,5 +76,8 @@ const { banner = true } = Astro.props;
     update();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) schedule();
+    });
   }
 </script>

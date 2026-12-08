@@ -1,4 +1,4 @@
-import { isPast } from './date';
+import { isPast } from './date.ts';
 
 export interface EventFrontmatter {
   title: string;
@@ -34,11 +34,12 @@ export function splitByDate(events: Event[]): {
   upcoming: Event[];
   past: Event[];
 } {
+  const now = new Date();
   const upcoming = events
-    .filter((e) => !isPast(e.date))
+    .filter((e) => !isPast(e.date, now))
     .sort((a, b) => a.date.valueOf() - b.date.valueOf());
   const past = events
-    .filter((e) => isPast(e.date))
+    .filter((e) => isPast(e.date, now))
     .sort((a, b) => b.date.valueOf() - a.date.valueOf());
 
   return { upcoming, past };

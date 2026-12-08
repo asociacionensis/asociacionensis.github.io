@@ -344,7 +344,7 @@
     position: fixed;
     top: 0.75rem;
     left: 0.75rem;
-    z-index: 200;
+    z-index: 15000;
     width: auto;
     height: auto;
     margin: 0;

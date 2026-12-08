@@ -8,14 +8,17 @@
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { SUPPORTED } from '../i18n';
+import { stripBaseAndLocale } from '../utils/base';
 
 const { locale, t } = Astro.locals.i18n;
+
+const currentPath = stripBaseAndLocale(Astro.url.pathname, locale);
 
 const items = SUPPORTED.map((code) => ({
   code,
   name: t(`language.${code}`),
   isCurrent: code === locale,
-  href: getRelativeLocaleUrl(code),
+  href: getRelativeLocaleUrl(code, currentPath),
 }));
 
 const ITEM =

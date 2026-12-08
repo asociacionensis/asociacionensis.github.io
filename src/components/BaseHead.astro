@@ -2,7 +2,7 @@
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { site } from 'astro:config/client';
 import { SITE } from '../config';
-import { DEFAULT_LOCALE, SUPPORTED } from '../i18n';
+import { DEFAULT_LOCALE, SUPPORTED, type Locale } from '../i18n';
 import { withBase } from '../utils/base';
 
 interface Props {
@@ -15,9 +15,11 @@ interface Props {
    * Social cards are still rendered, so links stay previewable when shared.
    */
   noindex?: boolean;
+  /** Locales whose page really exists; a page only lists alternates that exist. */
+  alternates?: Locale[];
 }
 
-const { title, description, image = '/images/logo.webp', noindex = false } = Astro.props;
+const { title, description, image = '/images/logo.webp', noindex = false, alternates = SUPPORTED } = Astro.props;
 
 const { locale } = Astro.locals.i18n;
 
@@ -25,7 +27,7 @@ const siteBase = Astro.site ?? site;
 const absolute = (path: string) => new URL(path, siteBase).href;
 
 const canonical = absolute(Astro.url.pathname);
-const ogImage = absolute(withBase(image));
+const ogImage = /^https?:/.test(image) ? image : absolute(withBase(image));
 
 // The path without the Astro base: getAbsoluteLocaleUrl puts the base back,
 // so leaving it in would emit it twice (/_dev/ca/_dev/eventos/).
@@ -39,11 +41,14 @@ const pathname = Astro.url.pathname.startsWith(basePath)
 const cleanPath =
   locale === DEFAULT_LOCALE ? pathname : pathname.replace(`/${locale}`, '') || '/';
 
-const alternates = SUPPORTED.map((code) => ({
+const alternateLinks = alternates.map((code) => ({
   code,
   href: getAbsoluteLocaleUrl(code, cleanPath),
 }));
-const xDefault = getAbsoluteLocaleUrl(DEFAULT_LOCALE, cleanPath);
+const xDefault = getAbsoluteLocaleUrl(
+  alternates.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : (alternates[0] ?? DEFAULT_LOCALE),
+  cleanPath,
+);
 
 const ogLocale = locale === 'ca' ? 'ca_ES' : 'es_ES';
 const ogLocaleAlternate = locale === 'ca' ? ['es_ES'] : ['ca_ES'];
@@ -56,7 +61,7 @@ const ogLocaleAlternate = locale === 'ca' ? ['es_ES'] : ['ca_ES'];
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
 <link rel="canonical" href={canonical} />
 {
-  alternates.map((alt) => (
+  alternateLinks.map((alt) => (
     <link rel="alternate" hreflang={alt.code} href={alt.href} />
   ))
 }

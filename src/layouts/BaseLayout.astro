@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Menu from '../components/Menu.astro';
 import '../styles/global.css';
+import type { Locale } from '../i18n';
 
 interface Props {
   title: string;
@@ -15,6 +16,10 @@ interface Props {
   bannerAs?: 'h1' | 'p';
   /** Keeps unfinished pages out of search results. See BaseHead. */
   noindex?: boolean;
+  /** Absolute or root-relative path to the social share image. See BaseHead. */
+  image?: string;
+  /** Locales whose page really exists. See BaseHead. */
+  alternates?: Locale[];
 }
 
 const { locale, t } = Astro.locals.i18n;
@@ -25,6 +30,8 @@ const {
   banner = true,
   bannerAs = 'h1',
   noindex = false,
+  image,
+  alternates,
 } = Astro.props;
 ---
 
@@ -32,7 +39,7 @@ const {
 <!doctype html>
 <html lang={locale}>
   <head>
-    <BaseHead title={title} description={description} noindex={noindex} />
+    <BaseHead title={title} description={description} noindex={noindex} image={image} alternates={alternates} />
   </head>
 
   <body>
