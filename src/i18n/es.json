@@ -157,6 +157,12 @@
       "contribution": "Ahora bien, la asociación tiene gastos fijos (alquiler de la sala, seguros, material de préstamo, burocracia) que cubrimos entre todas las personas del grupo con una aportación mensual de 9 € destinada en exclusiva a esos gastos.",
       "donations": "Cualquier donación adicional es bienvenida y ayuda a mejorar el material y la actividad.",
       "doubts": "Si te queda alguna duda, escríbenos y te ayudamos."
+    },
+    "trial": {
+      "heading": "¿Quieres probar?",
+      "body": "Puedes venir a una clase de prueba antes de decidir nada. Solo necesitas ropa de deporte y, al menos, una sudadera: el resto del equipo te lo prestamos nosotros.",
+      "whatsapp": "Escríbenos por WhatsApp",
+      "instagram": "Escríbenos por Instagram"
     }
   },
   "notFound": {

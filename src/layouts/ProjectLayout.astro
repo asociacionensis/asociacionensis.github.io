@@ -98,6 +98,8 @@ const socials = Object.entries(group.social);
     )
   }
 
+  <slot name="pre-join" />
+
   {
     group.joinUrl && (
       <Section tone="spotlight-alt" variant="base">

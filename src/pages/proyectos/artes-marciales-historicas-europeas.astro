@@ -1,8 +1,9 @@
 ---
 import ProjectPage from '../../components/pages/ProjectPage.astro';
 import LocationMap from '../../components/LocationMap.astro';
+import Section from '../../components/Section.astro';
 import Icon from '../../components/Icon.astro';
-import { GROUPS, SALA } from '../../config';
+import { GROUPS, SALA, SOCIAL } from '../../config';
 
 const keys = {
   title: 'nav.artesMarciales',
@@ -126,4 +127,49 @@ const { t } = Astro.locals.i18n;
     <p class="m-0 mb-[1em]">{t('sala.fees.donations')}</p>
     <p class="m-0">{t('sala.fees.doubts')}</p>
   </Fragment>
+
+  <Section
+    slot="pre-join"
+    id="prueba"
+    tone="spotlight"
+    variant="alt"
+    labelledBy="prueba-heading"
+  >
+    <h2 id="prueba-heading" class="heading-rule text-[1em] md:text-[1.2em]">
+      {t('sala.trial.heading')}
+    </h2>
+    <p class="m-0 mb-[1.5em]">{t('sala.trial.body')}</p>
+
+    <div class="flex flex-wrap gap-[0.75em]">
+      <a
+        href={SOCIAL.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-[0.6em] rounded-[5px] bg-accent px-[1.5em] py-[0.85em] font-heading text-[0.8em] font-bold tracking-[0.1em] text-ink-on-accent uppercase no-underline transition-opacity duration-200 pointer-coarse:min-h-[44px] hover:opacity-90"
+      >
+        <Icon name="tabler:brand-whatsapp" class="size-[1em]" />
+        {t('sala.trial.whatsapp')}
+        <span class="sr-only">{t('a11y.newTabNotice')}</span>
+      </a>
+
+      <a
+        href={GROUPS.santMarti.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-[0.6em] rounded-[5px] border-2 border-hairline px-[1.25em] py-[0.75em] font-heading text-[0.8em] font-bold tracking-[0.1em] uppercase no-underline transition-colors duration-200 pointer-coarse:min-h-[44px] hover:bg-hairline-strong-soft"
+      >
+        <Icon name="tabler:brand-instagram" class="size-[1em]" />
+        {t('sala.trial.instagram')}
+        <span class="sr-only">{t('a11y.newTabNotice')}</span>
+      </a>
+    </div>
+  </Section>
 </ProjectPage>
+
+<a
+  href="#prueba"
+  class="fixed right-[1em] bottom-[1em] z-[9000] inline-flex items-center gap-[0.5em] rounded-[5px] bg-accent px-[1.2em] py-[0.7em] font-heading text-[0.75em] font-bold tracking-[0.1em] text-ink-on-accent uppercase no-underline shadow-[var(--shadow-panel)] transition-opacity duration-200 pointer-coarse:min-h-[44px] hover:opacity-90"
+>
+  {t('sala.trial.heading')}
+  <Icon name="lucide:arrow-right" class="size-[0.9em] rotate-90" />
+</a>
