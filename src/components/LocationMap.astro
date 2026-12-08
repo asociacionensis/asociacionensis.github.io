@@ -32,7 +32,11 @@ const uiStrings = {
 /** Popup copy. Built into DOM nodes client-side, never as HTML. */
 const popup = {
   title: t('sala.map.markerTitle'),
-  lines: [SALA.address.venue, SALA.address.street, SALA.address.city],
+  lines: [
+    SALA.address.venue,
+    SALA.address.street,
+    `${SALA.address.postalCode} ${SALA.address.city}`,
+  ],
 };
 
 /** Mode labels for the transit dots, e.g. "Metro · L2 · Sant Martí". */
@@ -153,8 +157,7 @@ const transit = SALA.transit.map((stop) => ({
             focusAfterOpen: false,
           }).setDOMContent(node),
         )
-        .addTo(map)
-        .togglePopup();
+        .addTo(map);
 
       // Transit dots: plain buttons, so they are tabbable and carry a name.
       const transit = JSON.parse(data.transit ?? '[]') as {

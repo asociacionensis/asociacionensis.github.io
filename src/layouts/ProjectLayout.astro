@@ -18,9 +18,13 @@ interface Props {
   keys: { title: string; tagline: string; imageAlt: string };
   /** Set while the page body copy is still a draft. */
   noindex?: boolean;
+  /** Replaces the discipline title and tagline in search and social metadata. */
+  seo?: { title: string; description: string };
+  /** JSON-LD graph for this page. */
+  structuredData?: Record<string, unknown>;
 }
 
-const { group, keys, noindex = false } = Astro.props;
+const { group, keys, noindex = false, seo, structuredData } = Astro.props;
 
 const { t } = Astro.locals.i18n;
 
@@ -41,10 +45,11 @@ const socials = Object.entries(group.social);
 
 
 <BaseLayout
-  title={`${title} — Asociación Ensis`}
-  description={tagline}
-  bannerAs="p"
+  title={seo?.title ?? `${title} — Asociación Ensis`}
+  description={seo?.description ?? tagline}
+  banner={false}
   noindex={noindex}
+  structuredData={structuredData}
 >
   <Section tone="spotlight" variant="base">
     <div class="flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left">
@@ -66,6 +71,8 @@ const socials = Object.entries(group.social);
         <p class="m-0">{tagline}</p>
       </div>
     </div>
+
+    <slot name="hero-extra" />
   </Section>
 
   <slot />
@@ -97,8 +104,6 @@ const socials = Object.entries(group.social);
       </Section>
     )
   }
-
-  <slot name="pre-join" />
 
   {
     group.joinUrl && (

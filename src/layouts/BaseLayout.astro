@@ -20,6 +20,8 @@ interface Props {
   image?: string;
   /** Locales whose page really exists. See BaseHead. */
   alternates?: Locale[];
+  /** JSON-LD graph for this page. See BaseHead. */
+  structuredData?: Record<string, unknown>;
 }
 
 const { locale, t } = Astro.locals.i18n;
@@ -32,6 +34,7 @@ const {
   noindex = false,
   image,
   alternates,
+  structuredData,
 } = Astro.props;
 ---
 
@@ -39,7 +42,7 @@ const {
 <!doctype html>
 <html lang={locale}>
   <head>
-    <BaseHead title={title} description={description} noindex={noindex} image={image} alternates={alternates} />
+    <BaseHead title={title} description={description} noindex={noindex} image={image} alternates={alternates} structuredData={structuredData} />
   </head>
 
   <body>
@@ -49,7 +52,11 @@ const {
       <Header banner={banner} />
       {banner && <Banner as={bannerAs} />}
 
-      <main id="main" tabindex="-1">
+      <main
+        id="main"
+        tabindex="-1"
+        class:list={[!banner && 'pt-[2.75em] md:pt-[3.5em]']}
+      >
         <slot />
       </main>
 

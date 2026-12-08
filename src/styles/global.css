@@ -102,12 +102,13 @@
 
   --surface: #f7f6f3;
   --surface-raised: #ffffff;
-  /* Accent cannot be a light-mode surface: ink on #4c5c96 is 2.01:1. */
-  --spotlight: #e8eaf4;
+  /* Accent cannot be a light-mode surface: ink on #4c5c96 is 2.01:1.
+     #e8eaf4 measured 1.11:1 against --surface, so the band had no shape. */
+  --spotlight: #cdd6ec;
   --accent: #4c5c96;
 
   --ink: #2e3141;
-  --ink-muted: #5c5f70; /* 5.84:1 on --surface */
+  --ink-muted: #565969; /* 6.39:1 on --surface, 4.77:1 on --spotlight */
   --ink-on-accent: #ffffff;
   /* --spotlight is a light tint here, so the dimmed label must be dark, not white. */
   --ink-on-accent-dim: rgb(46 49 65 / 0.75);

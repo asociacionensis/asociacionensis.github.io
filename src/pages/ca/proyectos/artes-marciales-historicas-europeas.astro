@@ -1,10 +1,8 @@
 ---
 import ProjectPage from '../../../components/pages/ProjectPage.astro';
 import LocationMap from '../../../components/LocationMap.astro';
-import Section from '../../../components/Section.astro';
 import Icon from '../../../components/Icon.astro';
 import { GROUPS, SALA, SOCIAL } from '../../../config';
-import TrialButton from '../../../components/TrialButton.astro';
 
 const keys = {
   title: 'nav.artesMarciales',
@@ -13,17 +11,112 @@ const keys = {
 };
 const sectionKeys = [
   'sala.where.heading',
-  'sala.when.heading',
   'sala.howToAttend.heading',
   'sala.gear.heading',
   'sala.fees.heading',
+  'sala.insurance.heading',
 ];
 
 const { t } = Astro.locals.i18n;
+
+const classGear = [
+  t('sala.gear.class.helmet'),
+  t('sala.gear.class.jacket'),
+  t('sala.gear.class.gloves'),
+  t('sala.gear.class.simulator'),
+  t('sala.gear.class.trousers'),
+  t('sala.gear.class.shoes'),
+  t('sala.gear.class.chest'),
+];
+
+const sparringGear = [
+  t('sala.gear.sparring.head'),
+  t('sala.gear.sparring.arms'),
+  t('sala.gear.sparring.legs'),
+  t('sala.gear.sparring.groin'),
+  t('sala.gear.sparring.neck'),
+];
+
+const seoDescription = t('sala.seo.description', {
+  opens: SALA.schedule.opens,
+  closes: SALA.schedule.closes,
+});
+
+const seo = {
+  title: t('sala.seo.title'),
+  description: seoDescription,
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsActivityLocation',
+  name: t('sala.seo.name'),
+  description: seoDescription,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SALA.address.street,
+    postalCode: SALA.address.postalCode,
+    addressLocality: SALA.address.city,
+    addressRegion: 'Catalunya',
+    addressCountry: 'ES',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SALA.coords.lat,
+    longitude: SALA.coords.lng,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'https://schema.org/Saturday',
+      opens: SALA.schedule.opens,
+      closes: SALA.schedule.closes,
+    },
+  ],
+  parentOrganization: { '@type': 'Organization', name: 'Asociación Ensis' },
+};
 ---
 
 
-<ProjectPage group={GROUPS.santMarti} keys={keys} sectionKeys={sectionKeys} ready>
+<ProjectPage
+  group={GROUPS.santMarti}
+  keys={keys}
+  sectionKeys={sectionKeys}
+  seo={seo}
+  structuredData={structuredData}
+  ready
+>
+  <Fragment slot="hero-extra">
+    <div class="mt-[1.5em] border-t-2 border-hairline pt-[1.5em] text-left">
+      <h2 class="mb-[0.5em] text-[1.1em]">{t('sala.trial.heading')}</h2>
+      <p class="m-0 mb-[1.25em] max-w-[48em]">{t('sala.trial.body')}</p>
+
+      <div class="flex flex-wrap gap-[0.75em]">
+        <a
+          href={SOCIAL.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-[0.6em] rounded-[5px] border-2 border-ink bg-surface px-[1.5em] py-[0.85em] font-heading text-[0.8em] font-bold tracking-[0.1em] text-ink uppercase no-underline transition-opacity duration-200 pointer-coarse:min-h-[44px] hover:opacity-90"
+        >
+          <Icon name="tabler:brand-whatsapp" class="size-[1em]" />
+          {t('sala.trial.whatsapp')}
+          <span class="sr-only">{t('a11y.newTabNotice')}</span>
+        </a>
+
+        <a
+          href={GROUPS.santMarti.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-[0.6em] rounded-[5px] border-2 border-ink px-[1.25em] py-[0.75em] font-heading text-[0.8em] font-bold tracking-[0.1em] uppercase no-underline transition-colors duration-200 pointer-coarse:min-h-[44px] hover:bg-hairline-strong-soft"
+        >
+          <Icon name="tabler:brand-instagram" class="size-[1em]" />
+          {t('sala.trial.instagram')}
+          <span class="sr-only">{t('a11y.newTabNotice')}</span>
+        </a>
+      </div>
+    </div>
+  </Fragment>
+
   <Fragment slot="section-sala.where.heading">
     <p class="m-0 mb-[1.5em]">{t('sala.where.lead')}</p>
 
@@ -31,14 +124,26 @@ const { t } = Astro.locals.i18n;
       class="grid gap-[1.5em] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start"
     >
       <div>
-        <address class="not-italic m-0 mb-[1em]">
+        <address class="not-italic m-0 mb-[1.25em]">
           <span
             class="block font-heading text-[0.9em] font-bold tracking-[0.1em] uppercase"
             >{SALA.address.venue}</span
           >
           <span class="block">{SALA.address.street}</span>
-          <span class="block">{SALA.address.city}</span>
+          <span class="block">{SALA.address.postalCode} {SALA.address.city}</span>
         </address>
+
+        <h3 class="m-0 mb-[0.4em] text-[0.8em] text-ink-muted">
+          {t('sala.when.heading')}
+        </h3>
+        <dl class="m-0 mb-[1.5em] flex flex-wrap items-baseline gap-x-[0.75em]">
+          <dt class="text-[0.8em] tracking-[0.1em] text-ink-muted uppercase">
+            {t('sala.when.saturday')}
+          </dt>
+          <dd class="m-0 text-[1.35em] font-[600] tabular-nums">
+            {SALA.schedule.opens} – {SALA.schedule.closes}
+          </dd>
+        </dl>
 
         <p class="m-0 mb-[1.25em]">{t('sala.where.entrance')}</p>
 
@@ -69,21 +174,6 @@ const { t } = Astro.locals.i18n;
     </div>
   </Fragment>
 
-  <Fragment slot="section-sala.when.heading">
-    <dl class="m-0 max-w-[22em]">
-      <div class="rounded-[5px] border-2 border-hairline p-[1em]">
-        <dt
-          class="font-heading text-[0.8em] tracking-[0.1em] text-ink-muted uppercase"
-        >
-          {t('sala.when.saturday')}
-        </dt>
-        <dd class="m-0 mt-[0.3em] text-[1.2em]">
-          {t('sala.when.saturdayTime')}
-        </dd>
-      </div>
-    </dl>
-  </Fragment>
-
   <Fragment slot="section-sala.howToAttend.heading">
     <p class="m-0 mb-[1.25em]">{t('sala.howToAttend.lead')}</p>
     <ul class="m-0 space-y-[0.6em]">
@@ -95,15 +185,23 @@ const { t } = Astro.locals.i18n;
   </Fragment>
 
   <Fragment slot="section-sala.gear.heading">
-    <h3 class="m-0 mb-[0.4em] text-[0.8em] text-ink-muted">
+    <h3 class="m-0 mb-[0.5em] text-[0.8em] text-ink-muted">
       {t('sala.gear.classLead')}
     </h3>
-    <p class="m-0 mb-[1.5em]">{t('sala.gear.class')}</p>
+    <ul
+      class="m-0 mb-[1.5em] list-disc space-y-[0.35em] pl-[1.2em] marker:text-ink-muted"
+    >
+      {classGear.map((item) => <li>{item}</li>)}
+    </ul>
 
-    <h3 class="m-0 mb-[0.4em] text-[0.8em] text-ink-muted">
+    <h3 class="m-0 mb-[0.5em] text-[0.8em] text-ink-muted">
       {t('sala.gear.sparringLead')}
     </h3>
-    <p class="m-0 mb-[1.5em]">{t('sala.gear.sparring')}</p>
+    <ul
+      class="m-0 mb-[1.5em] list-disc space-y-[0.35em] pl-[1.2em] marker:text-ink-muted"
+    >
+      {sparringGear.map((item) => <li>{item}</li>)}
+    </ul>
 
     <p
       class="m-0 mb-[1.5em] rounded-[5px] border-l-4 border-accent bg-hairline-soft px-[1em] py-[0.85em] font-[600]"
@@ -118,54 +216,13 @@ const { t } = Astro.locals.i18n;
   <Fragment slot="section-sala.fees.heading">
     <p class="m-0 mb-[1em]">{t('sala.fees.free')}</p>
     <p class="m-0 mb-[1em]">{t('sala.fees.contribution')}</p>
-    <p class="m-0 mb-[1.5em]">{t('sala.fees.donations')}</p>
-
-    <h3 class="m-0 mb-[0.6em] text-[0.9em]">
-      {t('sala.fees.insuranceHeading')}
-    </h3>
-    <p class="m-0 mb-[1em]">{t('sala.fees.insurance')}</p>
-    <p class="m-0 mb-[1em]">{t('sala.fees.insuranceOwn')}</p>
-    <p class="m-0 mb-[1.5em]">{t('sala.fees.insuranceCoedpi')}</p>
-
+    <p class="m-0 mb-[1em]">{t('sala.fees.donations')}</p>
     <p class="m-0">{t('sala.fees.doubts')}</p>
   </Fragment>
 
-  <Section
-    slot="pre-join"
-    id="prueba"
-    tone="spotlight"
-    variant="alt"
-    labelledBy="prueba-heading"
-  >
-    <h2 id="prueba-heading" class="heading-rule text-[1em] md:text-[1.2em]">
-      {t('sala.trial.heading')}
-    </h2>
-    <p class="m-0 mb-[1.5em]">{t('sala.trial.body')}</p>
-
-    <div class="flex flex-wrap gap-[0.75em]">
-      <a
-        href={SOCIAL.whatsapp}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-[0.6em] rounded-[5px] bg-accent px-[1.5em] py-[0.85em] font-heading text-[0.8em] font-bold tracking-[0.1em] text-ink-on-accent uppercase no-underline transition-opacity duration-200 pointer-coarse:min-h-[44px] hover:opacity-90"
-      >
-        <Icon name="tabler:brand-whatsapp" class="size-[1em]" />
-        {t('sala.trial.whatsapp')}
-        <span class="sr-only">{t('a11y.newTabNotice')}</span>
-      </a>
-
-      <a
-        href={GROUPS.santMarti.social.instagram}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-[0.6em] rounded-[5px] border-2 border-hairline px-[1.25em] py-[0.75em] font-heading text-[0.8em] font-bold tracking-[0.1em] uppercase no-underline transition-colors duration-200 pointer-coarse:min-h-[44px] hover:bg-hairline-strong-soft"
-      >
-        <Icon name="tabler:brand-instagram" class="size-[1em]" />
-        {t('sala.trial.instagram')}
-        <span class="sr-only">{t('a11y.newTabNotice')}</span>
-      </a>
-    </div>
-  </Section>
-
-  <TrialButton />
+  <Fragment slot="section-sala.insurance.heading">
+    <p class="m-0 mb-[1em]">{t('sala.insurance.price')}</p>
+    <p class="m-0 mb-[1em]">{t('sala.insurance.policy')}</p>
+    <p class="m-0">{t('sala.insurance.own')}</p>
+  </Fragment>
 </ProjectPage>
