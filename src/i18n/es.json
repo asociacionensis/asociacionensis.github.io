@@ -98,7 +98,7 @@
   },
   "sala": {
     "where": {
-      "heading": "Dónde estamos",
+      "heading": "Dónde y cuándo",
       "lead": "Entrenamos en la Escola Brasil, en el barrio de Sant Martí de Barcelona.",
       "entrance": "Entrada por la puerta amarilla.",
       "transportHeading": "Transporte público",
@@ -125,41 +125,57 @@
       "cooperativeMobile": "Usa dos dedos para mover el mapa"
     },
     "when": {
-      "heading": "Horarios",
+      "heading": "Horario",
       "saturday": "Sábado",
       "saturdayTime": "10:30 – 13:30"
     },
     "howToAttend": {
       "heading": "Cómo asistir",
-      "lead": "De momento todo es bastante informal, pero hay unas cuantas normas que conviene conocer.",
-      "door": "La puerta exterior debe permanecer cerrada, porque nosotros estamos dentro. Sé puntual o avísanos para estar pendientes.",
-      "alarm": "El recinto tiene alarma, así que el encargado de la sala abre y cierra.",
-      "tidy": "Hay que dejar la sala tal y como la encontramos. Rogamos pulcritud.",
-      "showers": "Las duchas están fuera de servicio, pero hay un baño disponible para cambiarse."
+      "lead": "Cuatro normas para que la sesión funcione y la sala quede como la encontramos.",
+      "door": "La puerta exterior permanece cerrada porque estamos dentro. Llega a la hora o avísanos para estar pendientes.",
+      "alarm": "El recinto tiene alarma: la persona responsable de la sala es quien abre y cierra.",
+      "tidy": "Dejamos la sala tal y como la encontramos.",
+      "showers": "Las duchas están fuera de servicio; hay un baño disponible para cambiarse."
     },
     "gear": {
       "heading": "Equipación",
       "classLead": "Para las clases necesitas:",
-      "class": "Careta de esgrima, chaqueta o gambesón, guantes, un simulador apropiado para HEMA, pantalón largo de deporte (o medias y pantalón de ¾: las piernas deben ir cubiertas) y calzado deportivo. El pectoral está altamente recomendado para mujeres.",
-      "sparringLead": "Para el asalto hay que añadir protecciones de:",
-      "sparring": "Nuca (protector occipital o cubre caretas completo), brazos (coderas y antebrazos), piernas (rodilleras y espinilleras), entrepierna (coquilla) y cuello (gorjal).",
+      "class": {
+        "helmet": "Careta de esgrima",
+        "jacket": "Chaqueta o gambesón",
+        "gloves": "Guantes",
+        "simulator": "Simulador apropiado para HEMA",
+        "trousers": "Pantalón largo de deporte, o medias y pantalón de ¾: las piernas van cubiertas",
+        "shoes": "Calzado deportivo",
+        "chest": "Pectoral, muy recomendado para mujeres"
+      },
+      "sparringLead": "Para el asalto, añade protecciones de:",
+      "sparring": {
+        "head": "Nuca: protector occipital o cubre caretas completo",
+        "arms": "Brazos: coderas y antebrazos",
+        "legs": "Piernas: rodilleras y espinilleras",
+        "groin": "Entrepierna: coquilla",
+        "neck": "Cuello: gorjal"
+      },
       "verdict": "En caso de duda, los responsables de la sala deciden si la equipación es adecuada. La seguridad es innegociable.",
       "loan": "Tenemos material de préstamo para que puedas empezar sin comprar nada. Si sigues con nosotros, te ayudamos a elegir el tuyo.",
       "providers": "También te ayudamos a elegir material: contamos con acuerdos y conocemos proveedores de confianza."
     },
     "fees": {
-      "heading": "Seguro y cuota",
-      "insuranceHeading": "Seguro de accidentes",
-      "insurance": "La asociación tiene todos los seguros, obligatorios y no obligatorios, tanto de la sala como de los instructores. Por el bien de todos, tú también necesitas uno.",
-      "insuranceOwn": "Puede que ya lo tengas por otra actividad que realices, o que te cubra una póliza que ya tengas contratada, como la del hogar. En ese caso firmarás una declaración responsable de que está en vigor y de que asumes su cobertura.",
-      "insuranceCoedpi": "Si no dispones de seguro propio, lo gestionamos con COEDPI por 40 € al año.",
+      "heading": "Cuota",
       "free": "No hay matrícula ni cuota deportiva: solo la aportación mensual de 9 € y, si no tienes seguro propio, el de COEDPI.",
       "contribution": "Ahora bien, la asociación tiene gastos fijos (alquiler de la sala, seguros, material de préstamo, burocracia) que cubrimos entre todas las personas del grupo con una aportación mensual de 9 € destinada en exclusiva a esos gastos.",
       "donations": "Cualquier donación adicional es bienvenida y ayuda a mejorar el material y la actividad.",
       "doubts": "Si te queda alguna duda, escríbenos y te ayudamos."
     },
+    "insurance": {
+      "heading": "Seguro",
+      "policy": "La asociación tiene todos los seguros, obligatorios y no obligatorios, tanto de la sala como de los instructores. Por el bien de todos, tú también necesitas uno.",
+      "own": "Puede que ya lo tengas por otra actividad que realices, o que te cubra una póliza que ya tengas contratada, como la del hogar. En ese caso firmarás una declaración responsable de que está en vigor y de que asumes su cobertura.",
+      "coedpi": "Si no dispones de seguro propio, lo gestionamos con COEDPI por 40 € al año."
+    },
     "trial": {
-      "heading": "¿Quieres probar?",
+      "heading": "Clase de prueba",
       "body": "Puedes venir a una clase de prueba antes de decidir nada. Solo necesitas ropa de deporte y, al menos, una sudadera: el resto del equipo te lo prestamos nosotros.",
       "whatsapp": "Escríbenos por WhatsApp",
       "instagram": "Escríbenos por Instagram"

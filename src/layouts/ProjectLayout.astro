@@ -66,6 +66,8 @@ const socials = Object.entries(group.social);
         <p class="m-0">{tagline}</p>
       </div>
     </div>
+
+    <slot name="hero-extra" />
   </Section>
 
   <slot />
@@ -97,8 +99,6 @@ const socials = Object.entries(group.social);
       </Section>
     )
   }
-
-  <slot name="pre-join" />
 
   {
     group.joinUrl && (

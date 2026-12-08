@@ -98,7 +98,7 @@
   },
   "sala": {
     "where": {
-      "heading": "On som",
+      "heading": "On i quan",
       "lead": "Entrenem a l’Escola Brasil, al barri de Sant Martí de Barcelona.",
       "entrance": "Entrada per la porta groga.",
       "transportHeading": "Transport públic",
@@ -125,41 +125,57 @@
       "cooperativeMobile": "Fes servir dos dits per moure el mapa"
     },
     "when": {
-      "heading": "Horaris",
+      "heading": "Horari",
       "saturday": "Dissabte",
       "saturdayTime": "10:30 – 13:30"
     },
     "howToAttend": {
       "heading": "Com assistir",
-      "lead": "De moment tot és força informal, però hi ha unes quantes normes que val la pena conèixer.",
-      "door": "La porta exterior ha de romandre tancada, perquè nosaltres som a dins. Sigues puntual o avisa’ns per estar atents.",
-      "alarm": "El recinte té alarma, així que l’encarregat de la sala obre i tanca.",
-      "tidy": "Cal deixar la sala tal com l’hem trobada. Us demanem pulcritud.",
-      "showers": "Les dutxes estan espatllades, però hi ha un lavabo disponible per canviar-se."
+      "lead": "Quatre normes perquè la sessió funcioni i la sala quedi com l’hem trobada.",
+      "door": "La porta exterior roman tancada perquè som a dins. Arriba a l’hora o avisa’ns per estar pendents.",
+      "alarm": "El recinte té alarma: la persona responsable de la sala és qui obre i tanca.",
+      "tidy": "Deixem la sala tal com l’hem trobada.",
+      "showers": "Les dutxes estan fora de servei; hi ha un lavabo disponible per canviar-se."
     },
     "gear": {
       "heading": "Equipament",
       "classLead": "Per a les classes necessites:",
-      "class": "Careta d’esgrima, jaqueta o gambesó, guants, un simulador adequat per a HEMA, pantaló llarg d’esport (o mitges i pantaló de ¾: les cames han d’anar cobertes) i calçat esportiu. El protector pectoral està altament recomanat per a les dones.",
-      "sparringLead": "Per a l’assalt cal afegir proteccions de:",
-      "sparring": "Clatell (protector occipital o cobrecaretes complet), braços (colzeres i avantbraços), cames (genolleres i espinilleres), engonal (coquilla) i coll (gorjal).",
+      "class": {
+        "helmet": "Careta d’esgrima",
+        "jacket": "Jaqueta o gambesó",
+        "gloves": "Guants",
+        "simulator": "Simulador adequat per a HEMA",
+        "trousers": "Pantaló llarg d’esport, o mitges i pantaló de ¾: les cames han d’anar cobertes",
+        "shoes": "Calçat esportiu",
+        "chest": "Protector pectoral, molt recomanat per a les dones"
+      },
+      "sparringLead": "Per a l’assalt, afegeix proteccions de:",
+      "sparring": {
+        "head": "Clatell: protector occipital o cobrecaretes complet",
+        "arms": "Braços: colzeres i avantbraços",
+        "legs": "Cames: genolleres i espinilleres",
+        "groin": "Engonal: coquilla",
+        "neck": "Coll: gorjal"
+      },
       "verdict": "En cas de dubte, els responsables de la sala decideixen si l’equipament és adequat. La seguretat no es negocia.",
       "loan": "Tenim material de préstec perquè puguis començar sense comprar res. Si segueixes amb nosaltres, t’ajudem a triar el teu.",
       "providers": "També t’ajudem a triar material: tenim acords i coneixem proveïdors de confiança."
     },
     "fees": {
-      "heading": "Assegurança i quota",
-      "insuranceHeading": "Assegurança d’accidents",
-      "insurance": "L’associació té totes les assegurances, obligatòries i no obligatòries, tant de la sala com dels instructors. Pel bé de tothom, tu també necessites una.",
-      "insuranceOwn": "Potser ja la tens per una altra activitat que facis, o et cobreix una pòlissa que ja tinguis contractada, com la de la llar. En aquest cas signaràs una declaració responsable que està en vigor i que n’assumeixes la cobertura.",
-      "insuranceCoedpi": "Si no disposes d’assegurança pròpia, la gestionem amb COEDPI per 40 € l’any.",
+      "heading": "Quota",
       "free": "No hi ha matrícula ni quota esportiva: només l’aportació mensual de 9 € i, si no tens assegurança pròpia, la de COEDPI.",
       "contribution": "Ara bé, l’associació té despeses fixes (lloguer de la sala, assegurances, material de préstec, burocràcia) que cobrim entre totes les persones del grup amb una aportació mensual de 9 € destinada exclusivament a aquestes despeses.",
       "donations": "Qualsevol donació addicional és benvinguda i ajuda a millorar el material i l’activitat.",
       "doubts": "Si tens qualsevol dubte, escriu-nos i t’ajudem."
     },
+    "insurance": {
+      "heading": "Assegurança",
+      "policy": "L’associació té totes les assegurances, obligatòries i no obligatòries, tant de la sala com dels instructors. Pel bé de tothom, tu també necessites una.",
+      "own": "Potser ja la tens per una altra activitat que facis, o et cobreix una pòlissa que ja tinguis contractada, com la de la llar. En aquest cas signaràs una declaració responsable que està en vigor i que n’assumeixes la cobertura.",
+      "coedpi": "Si no disposes d’assegurança pròpia, la gestionem amb COEDPI per 40 € l’any."
+    },
     "trial": {
-      "heading": "Vols provar?",
+      "heading": "Classe de prova",
       "body": "Pots venir a una classe de prova abans de decidir res. Només necessites roba d’esport i, com a mínim, una dessuadora: la resta de l’equip te’l deixem nosaltres.",
       "whatsapp": "Escriu-nos per WhatsApp",
       "instagram": "Escriu-nos per Instagram"

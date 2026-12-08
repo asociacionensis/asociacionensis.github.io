@@ -62,7 +62,7 @@ export const GROUPS = {
 export const SALA = {
   address: {
     venue: 'Escola Brasil',
-    street: 'Carrer del Perú, 281',
+    street: 'Carrer del Perú, 283–291',
     city: '08020 Barcelona',
   },
   /** Carrer del Perú 283-291, from Nominatim: the school's main frontage. */
