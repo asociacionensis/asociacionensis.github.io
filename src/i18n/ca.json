@@ -157,6 +157,12 @@
       "contribution": "Ara bé, l’associació té despeses fixes (lloguer de la sala, assegurances, material de préstec, burocràcia) que cobrim entre totes les persones del grup amb una aportació mensual de 9 € destinada exclusivament a aquestes despeses.",
       "donations": "Qualsevol donació addicional és benvinguda i ajuda a millorar el material i l’activitat.",
       "doubts": "Si tens qualsevol dubte, escriu-nos i t’ajudem."
+    },
+    "trial": {
+      "heading": "Vols provar?",
+      "body": "Pots venir a una classe de prova abans de decidir res. Només necessites roba d’esport i, com a mínim, una dessuadora: la resta de l’equip te’l deixem nosaltres.",
+      "whatsapp": "Escriu-nos per WhatsApp",
+      "instagram": "Escriu-nos per Instagram"
     }
   },
   "notFound": {

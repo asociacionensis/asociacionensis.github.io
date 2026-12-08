@@ -38,4 +38,6 @@ const headings = sectionKeys.map((key) => t(key));
       </Section>
     ))
   }
+  {/* Forwarded to ProjectLayout, which renders it right before the join card. */}
+  <slot name="pre-join" slot="pre-join" />
 </ProjectLayout>
