@@ -32,8 +32,8 @@ const uiStrings = {
 /** Popup copy. Built into DOM nodes client-side, never as HTML. */
 const popup = {
   title: t('sala.map.markerTitle'),
+  // The venue name is already the heading of the address block beside the map.
   lines: [
-    SALA.address.venue,
     SALA.address.street,
     `${SALA.address.postalCode} ${SALA.address.city}`,
   ],

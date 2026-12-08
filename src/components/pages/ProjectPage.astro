@@ -18,9 +18,19 @@ interface Props {
   seo?: { title: string; description: string };
   /** JSON-LD graph for this page. */
   structuredData?: Record<string, unknown>;
+  /** Set false when the page already offers the group's social links. */
+  socials?: boolean;
 }
 
-const { group, keys, sectionKeys, ready = false, seo, structuredData } = Astro.props;
+const {
+  group,
+  keys,
+  sectionKeys,
+  ready = false,
+  seo,
+  structuredData,
+  socials,
+} = Astro.props;
 
 const { t } = Astro.locals.i18n;
 const headings = sectionKeys.map((key) => t(key));
@@ -33,6 +43,7 @@ const headings = sectionKeys.map((key) => t(key));
   noindex={!ready}
   seo={seo}
   structuredData={structuredData}
+  socials={socials}
 >
   {
     headings.map((heading, i) => (
