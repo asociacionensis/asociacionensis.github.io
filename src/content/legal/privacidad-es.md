@@ -3,7 +3,7 @@ title: Política de privacidad
 path: privacidad
 locale: es
 description: "Qué datos personales recogemos en asociacionensis.github.io, con qué finalidad, con qué terceros los compartimos y cómo ejercer tus derechos según el RGPD y la LOPDGDD."
-updated: 2026-10-28
+updated: 2026-12-08
 ---
 
 Asociación Ensis (en adelante, la **Asociación**) es una asociación registrada en Cataluña, con correo electrónico de contacto asociacionensis@gmail.com.
@@ -27,6 +27,7 @@ Recogemos datos personales únicamente si decides proporcionarlos:
 | Nombre, correo electrónico y contenido del mensaje | Formulario de contacto (proveedor Tally) | Responder a tu consulta |
 | Correo electrónico y teléfono | Cuando los escribes directamente | Responder a tu consulta |
 | Preferencia de tema (claro u oscuro) | `localStorage` de tu navegador | Recordar tu elección visual |
+| Dirección IP y datos técnicos de la petición | Mapa de la sala (MapLibre; teselas servidas por CARTO a partir de datos de OpenStreetMap) | Servir las teselas del mapa |
 
 No solicitamos categorías especiales de datos personales (salud, orientación política, religión, etc.).
 
@@ -44,6 +45,7 @@ No vendemos ni cedemos tus datos. Únicamente los compartimos con los siguientes
 - **Tally (tally.so)** — alojamiento del formulario de contacto. Los datos se envían desde tu navegador directamente a Tally y desde allí a nuestro correo. Política de privacidad de Tally: <https://tally.so/privacy>.
 - **Meta Platforms (Instagram, Facebook, WhatsApp)** — solo si decides seguirnos o escribirnos por esas plataformas, momento en el que se aplican sus propias políticas.
 - **GitHub, Inc.** — aloja este sitio estático mediante GitHub Pages. Ningún dato introducido en el sitio se almacena en sus servidores: solo se sirven archivos públicos.
+- **CARTO (basemaps.cartocdn.com)** — sirve las teselas del mapa de la sala, elaboradas con datos de OpenStreetMap. El mapa solo se carga cuando te desplazas hasta él; no usa cookies ni analítica, pero la IP y el agente de usuario de tu navegador se transmiten para entregar las imágenes. Política de privacidad de CARTO: <https://carto.com/privacy>.
 
 ## Transferencias internacionales
 
@@ -53,6 +55,7 @@ Algunos de los proveedores anteriores pueden estar situados fuera del Espacio Ec
 
 - **Consultas recibidas por el formulario o correo:** las guardamos mientras sea necesario para atender tu solicitud y, después, durante el tiempo que exija la obligación legal de conservación o el plazo de prescripción aplicable.
 - **Preferencia de tema:** permanece en tu navegador hasta que la borres. Puedes eliminarla en cualquier momento desde la configuración del sitio.
+- **Teselas del mapa:** las peticiones se atienden y se descartan; no conservamos ningún dato de ellas.
 
 ## Tus derechos
 
