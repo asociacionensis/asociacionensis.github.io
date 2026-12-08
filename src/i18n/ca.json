@@ -46,7 +46,7 @@
   "cta": {
     "learnMore": "Més informació",
     "register": "Inscriure’s",
-    "registerSelf": "Som-hi!",
+    "registerSelf": "Obrir el formulari",
     "viewAllEvents": "Veure tots els tallers i les dates →"
   },
   "workshops": {
@@ -85,7 +85,7 @@
     "quickNav": "Navegació"
   },
   "join": {
-    "heading": "Uneix-te a {{group}}",
+    "heading": "Inscriu-te a {{group}}",
     "note": "La inscripció es completa al formulari oficial de la sala, gestionat per COEDPI. S’obrirà en una pestanya nova."
   },
   "group": {
@@ -102,6 +102,7 @@
       "title": "Sala Sant Martí – Walpurgis · Esgrima històrica a Barcelona",
       "description": "Sala d’esgrima històrica europea (HEMA) a Sant Martí, Barcelona. Entrenem els dissabtes de {{opens}} a {{closes}}. Vine a una classe de prova: només necessites roba d’esport."
     },
+    "instagram": "Segueix-nos a Instagram",
     "where": {
       "heading": "On i quan",
       "lead": "Entrenem a l’Escola Brasil, al barri de Sant Martí de Barcelona.",
@@ -166,10 +167,8 @@
       "providers": "També t’ajudem a triar material: tenim acords i coneixem proveïdors de confiança."
     },
     "fees": {
-      "heading": "Quota",
-      "free": "No hi ha matrícula ni quota esportiva: només l’aportació mensual de 9 € i, si no tens assegurança pròpia, la de COEDPI.",
-      "contribution": "Ara bé, l’associació té despeses fixes (lloguer de la sala, assegurances, material de préstec, burocràcia) que cobrim entre totes les persones del grup amb una aportació mensual de 9 € destinada exclusivament a aquestes despeses.",
-      "donations": "Qualsevol donació addicional és benvinguda i ajuda a millorar el material i l’activitat.",
+      "heading": "Aportació",
+      "contribution": "L’activitat no té matrícula ni quota esportiva, i participar no et converteix en soci. Les despeses fixes de la sala (lloguer, material de préstec, burocràcia) es cobreixen amb una donació voluntària de 9 € al mes, que pots deixar quan vulguis.",
       "doubts": "Si tens qualsevol dubte, escriu-nos i t’ajudem."
     },
     "insurance": {
@@ -181,8 +180,7 @@
     "trial": {
       "heading": "Classe de prova",
       "body": "Pots venir a una classe de prova abans de decidir res. Només necessites roba d’esport i, com a mínim, una dessuadora: la resta de l’equip te’l deixem nosaltres.",
-      "whatsapp": "Escriu-nos per WhatsApp",
-      "instagram": "Escriu-nos per Instagram"
+      "whatsapp": "Escriu-nos per WhatsApp"
     }
   },
   "notFound": {

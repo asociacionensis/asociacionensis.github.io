@@ -86,6 +86,21 @@ const structuredData = {
   structuredData={structuredData}
   ready
 >
+  <Fragment slot="hero-actions">
+    <p class="m-0 mt-[1em]">
+      <a
+        href={GROUPS.santMarti.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-[0.6em] rounded-[5px] border-2 border-ink px-[1.25em] py-[0.75em] font-heading text-[0.8em] font-bold tracking-[0.1em] uppercase no-underline transition-colors duration-200 pointer-coarse:min-h-[44px] hover:bg-hairline-strong-soft"
+      >
+        <Icon name="tabler:brand-instagram" class="size-[1em]" />
+        {t('sala.instagram')}
+        <span class="sr-only">{t('a11y.newTabNotice')}</span>
+      </a>
+    </p>
+  </Fragment>
+
   <Fragment slot="hero-extra">
     <div class="mt-[1.5em] border-t-2 border-hairline pt-[1.5em] text-left">
       <h2 class="mb-[0.5em] text-[1.1em]">{t('sala.trial.heading')}</h2>
@@ -100,17 +115,6 @@ const structuredData = {
         >
           <Icon name="tabler:brand-whatsapp" class="size-[1em]" />
           {t('sala.trial.whatsapp')}
-          <span class="sr-only">{t('a11y.newTabNotice')}</span>
-        </a>
-
-        <a
-          href={GROUPS.santMarti.social.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-[0.6em] rounded-[5px] border-2 border-ink px-[1.25em] py-[0.75em] font-heading text-[0.8em] font-bold tracking-[0.1em] uppercase no-underline transition-colors duration-200 pointer-coarse:min-h-[44px] hover:bg-hairline-strong-soft"
-        >
-          <Icon name="tabler:brand-instagram" class="size-[1em]" />
-          {t('sala.trial.instagram')}
           <span class="sr-only">{t('a11y.newTabNotice')}</span>
         </a>
       </div>
@@ -214,9 +218,7 @@ const structuredData = {
   </Fragment>
 
   <Fragment slot="section-sala.fees.heading">
-    <p class="m-0 mb-[1em]">{t('sala.fees.free')}</p>
     <p class="m-0 mb-[1em]">{t('sala.fees.contribution')}</p>
-    <p class="m-0 mb-[1em]">{t('sala.fees.donations')}</p>
     <p class="m-0">{t('sala.fees.doubts')}</p>
   </Fragment>
 

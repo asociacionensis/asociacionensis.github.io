@@ -48,6 +48,8 @@ const headings = sectionKeys.map((key) => t(key));
       </Section>
     ))
   }
+  {/* Forwarded to ProjectLayout, which renders it under the hero tagline. */}
+  <slot name="hero-actions" slot="hero-actions" />
   {/* Forwarded to ProjectLayout, which renders it inside the hero. */}
   <slot name="hero-extra" slot="hero-extra" />
 </ProjectLayout>
