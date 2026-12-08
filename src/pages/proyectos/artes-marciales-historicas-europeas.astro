@@ -36,10 +36,56 @@ const sparringGear = [
   t('sala.gear.sparring.groin'),
   t('sala.gear.sparring.neck'),
 ];
+
+const seoDescription = t('sala.seo.description', {
+  opens: SALA.schedule.opens,
+  closes: SALA.schedule.closes,
+});
+
+const seo = {
+  title: t('sala.seo.title'),
+  description: seoDescription,
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsActivityLocation',
+  name: t('sala.seo.name'),
+  description: seoDescription,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SALA.address.street,
+    postalCode: SALA.address.postalCode,
+    addressLocality: SALA.address.city,
+    addressRegion: 'Catalunya',
+    addressCountry: 'ES',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SALA.coords.lat,
+    longitude: SALA.coords.lng,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'https://schema.org/Saturday',
+      opens: SALA.schedule.opens,
+      closes: SALA.schedule.closes,
+    },
+  ],
+  parentOrganization: { '@type': 'Organization', name: 'Asociación Ensis' },
+};
 ---
 
 
-<ProjectPage group={GROUPS.santMarti} keys={keys} sectionKeys={sectionKeys} ready>
+<ProjectPage
+  group={GROUPS.santMarti}
+  keys={keys}
+  sectionKeys={sectionKeys}
+  seo={seo}
+  structuredData={structuredData}
+  ready
+>
   <Fragment slot="hero-extra">
     <div class="mt-[1.5em] border-t-2 border-hairline pt-[1.5em] text-left">
       <h2 class="mb-[0.5em] text-[1.1em]">{t('sala.trial.heading')}</h2>
@@ -84,7 +130,7 @@ const sparringGear = [
             >{SALA.address.venue}</span
           >
           <span class="block">{SALA.address.street}</span>
-          <span class="block">{SALA.address.city}</span>
+          <span class="block">{SALA.address.postalCode} {SALA.address.city}</span>
         </address>
 
         <h3 class="m-0 mb-[0.4em] text-[0.8em] text-ink-muted">
@@ -95,7 +141,7 @@ const sparringGear = [
             {t('sala.when.saturday')}
           </dt>
           <dd class="m-0 text-[1.35em] font-[600] tabular-nums">
-            {t('sala.when.saturdayTime')}
+            {SALA.schedule.opens} – {SALA.schedule.closes}
           </dd>
         </dl>
 
@@ -175,8 +221,8 @@ const sparringGear = [
   </Fragment>
 
   <Fragment slot="section-sala.insurance.heading">
+    <p class="m-0 mb-[1em]">{t('sala.insurance.price')}</p>
     <p class="m-0 mb-[1em]">{t('sala.insurance.policy')}</p>
-    <p class="m-0 mb-[1em]">{t('sala.insurance.own')}</p>
-    <p class="m-0">{t('sala.insurance.coedpi')}</p>
+    <p class="m-0">{t('sala.insurance.own')}</p>
   </Fragment>
 </ProjectPage>

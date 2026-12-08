@@ -63,10 +63,13 @@ export const SALA = {
   address: {
     venue: 'Escola Brasil',
     street: 'Carrer del Perú, 283–291',
-    city: '08020 Barcelona',
+    postalCode: '08020',
+    city: 'Barcelona',
   },
   /** Carrer del Perú 283-291, from Nominatim: the school's main frontage. */
   coords: { lat: 41.415428, lng: 2.205116, maxZoom: 17 },
+  /** Saturday session. The page and the JSON-LD read the same numbers. */
+  schedule: { opens: '10:30', closes: '13:30' },
   /**
    * Nearest stops drawn on the map, from OSM/Nominatim. Buses are left to the
    * written list: their stops sit on several streets and would crowd the view.

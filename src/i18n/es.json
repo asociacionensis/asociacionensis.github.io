@@ -97,6 +97,11 @@
     "draft": "Esta sección está en preparación."
   },
   "sala": {
+    "seo": {
+      "name": "Sala Sant Martí – Walpurgis",
+      "title": "Sala Sant Martí – Walpurgis · Esgrima histórica en Barcelona",
+      "description": "Sala de esgrima histórica europea (HEMA) en Sant Martí, Barcelona. Entrenamos los sábados de {{opens}} a {{closes}}. Ven a una clase de prueba: solo necesitas ropa de deporte."
+    },
     "where": {
       "heading": "Dónde y cuándo",
       "lead": "Entrenamos en la Escola Brasil, en el barrio de Sant Martí de Barcelona.",
@@ -126,8 +131,7 @@
     },
     "when": {
       "heading": "Horario",
-      "saturday": "Sábado",
-      "saturdayTime": "10:30 – 13:30"
+      "saturday": "Sábado"
     },
     "howToAttend": {
       "heading": "Cómo asistir",
@@ -172,7 +176,7 @@
       "heading": "Seguro",
       "policy": "La asociación tiene todos los seguros, obligatorios y no obligatorios, tanto de la sala como de los instructores. Por el bien de todos, tú también necesitas uno.",
       "own": "Puede que ya lo tengas por otra actividad que realices, o que te cubra una póliza que ya tengas contratada, como la del hogar. En ese caso firmarás una declaración responsable de que está en vigor y de que asumes su cobertura.",
-      "coedpi": "Si no dispones de seguro propio, lo gestionamos con COEDPI por 40 € al año."
+      "price": "40 € al año si no tienes seguro propio. Lo gestionamos con COEDPI."
     },
     "trial": {
       "heading": "Clase de prueba",

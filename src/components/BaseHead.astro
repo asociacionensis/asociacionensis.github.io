@@ -17,9 +17,18 @@ interface Props {
   noindex?: boolean;
   /** Locales whose page really exists; a page only lists alternates that exist. */
   alternates?: Locale[];
+  /** JSON-LD graph for this page, emitted in the head. */
+  structuredData?: Record<string, unknown>;
 }
 
-const { title, description, image = '/images/logo.webp', noindex = false, alternates = SUPPORTED } = Astro.props;
+const {
+  title,
+  description,
+  image = '/images/logo.webp',
+  noindex = false,
+  alternates = SUPPORTED,
+  structuredData,
+} = Astro.props;
 
 const { locale } = Astro.locals.i18n;
 
@@ -101,3 +110,12 @@ const ogLocaleAlternate = locale === 'ca' ? ['es_ES'] : ['ca_ES'];
 </script>
 
 <title>{title}</title>
+{
+  structuredData && (
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
+    />
+  )
+}

@@ -14,16 +14,26 @@ interface Props {
    * half-written page can never outrank a finished one.
    */
   ready?: boolean;
+  /** Replaces the discipline title and tagline in search and social metadata. */
+  seo?: { title: string; description: string };
+  /** JSON-LD graph for this page. */
+  structuredData?: Record<string, unknown>;
 }
 
-const { group, keys, sectionKeys, ready = false } = Astro.props;
+const { group, keys, sectionKeys, ready = false, seo, structuredData } = Astro.props;
 
 const { t } = Astro.locals.i18n;
 const headings = sectionKeys.map((key) => t(key));
 ---
 
 
-<ProjectLayout group={group} keys={keys} noindex={!ready}>
+<ProjectLayout
+  group={group}
+  keys={keys}
+  noindex={!ready}
+  seo={seo}
+  structuredData={structuredData}
+>
   {
     headings.map((heading, i) => (
       <Section tone="surface" variant={i % 2 === 0 ? 'base' : 'alt'}>
