@@ -102,6 +102,7 @@
       "title": "Sala Sant Martí – Walpurgis · Esgrima histórica en Barcelona",
       "description": "Sala de esgrima histórica europea (HEMA) en Sant Martí, Barcelona. Entrenamos los sábados de {{opens}} a {{closes}}. Ven a una clase de prueba: solo necesitas ropa de deporte."
     },
+    "instagram": "Síguenos en Instagram",
     "where": {
       "heading": "Dónde y cuándo",
       "lead": "Entrenamos en la Escola Brasil, en el barrio de Sant Martí de Barcelona.",
@@ -166,10 +167,8 @@
       "providers": "También te ayudamos a elegir material: contamos con acuerdos y conocemos proveedores de confianza."
     },
     "fees": {
-      "heading": "Cuota",
-      "free": "No hay matrícula ni cuota deportiva: solo la aportación mensual de 9 € y, si no tienes seguro propio, el de COEDPI.",
-      "contribution": "Ahora bien, la asociación tiene gastos fijos (alquiler de la sala, seguros, material de préstamo, burocracia) que cubrimos entre todas las personas del grupo con una aportación mensual de 9 € destinada en exclusiva a esos gastos.",
-      "donations": "Cualquier donación adicional es bienvenida y ayuda a mejorar el material y la actividad.",
+      "heading": "Aportación",
+      "contribution": "La actividad no tiene matrícula ni cuota deportiva. Los gastos fijos de la sala (alquiler, material de préstamo, burocracia) se cubren con una aportación mensual de 9 €, que se registra como donación. Si tienes dificultades para cubrirla, háblalo con nosotros.",
       "doubts": "Si te queda alguna duda, escríbenos y te ayudamos."
     },
     "insurance": {
@@ -181,8 +180,7 @@
     "trial": {
       "heading": "Clase de prueba",
       "body": "Puedes venir a una clase de prueba antes de decidir nada. Solo necesitas ropa de deporte y, al menos, una sudadera: el resto del equipo te lo prestamos nosotros.",
-      "whatsapp": "Escríbenos por WhatsApp",
-      "instagram": "Escríbenos por Instagram"
+      "whatsapp": "Escríbenos por WhatsApp"
     }
   },
   "notFound": {
