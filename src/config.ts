@@ -66,7 +66,31 @@ export const SALA = {
     city: '08020 Barcelona',
   },
   /** Carrer del Perú 283-291, from Nominatim: the school's main frontage. */
-  coords: { lat: 41.415428, lng: 2.205116, zoom: 17 },
+  coords: { lat: 41.415428, lng: 2.205116, maxZoom: 17 },
+  /**
+   * Nearest stops drawn on the map, from OSM/Nominatim. Buses are left to the
+   * written list: their stops sit on several streets and would crowd the view.
+   */
+  transit: [
+    {
+      mode: 'metro',
+      line: 'L2',
+      name: 'Sant Martí',
+      coords: { lat: 41.4190565, lng: 2.2007307 },
+    },
+    {
+      mode: 'metro',
+      line: 'L4',
+      name: 'Besòs',
+      coords: { lat: 41.4203693, lng: 2.2097125 },
+    },
+    {
+      mode: 'tram',
+      line: null,
+      name: 'Sant Martí de Provençals',
+      coords: { lat: 41.41646, lng: 2.2047556 },
+    },
+  ],
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=41.415428%2C2.205116',
   /** CARTO basemaps: the pair mapcn uses by default. */

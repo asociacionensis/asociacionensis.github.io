@@ -34,18 +34,29 @@ const popup = {
   title: t('sala.map.markerTitle'),
   lines: [SALA.address.venue, SALA.address.street, SALA.address.city],
 };
+
+/** Mode labels for the transit dots, e.g. "Metro · L2 · Sant Martí". */
+const MODE_LABELS = { metro: 'sala.map.metro', tram: 'sala.map.tram' } as const;
+const transit = SALA.transit.map((stop) => ({
+  label: [t(MODE_LABELS[stop.mode]), stop.line, stop.name]
+    .filter(Boolean)
+    .join(' · '),
+  lat: stop.coords.lat,
+  lng: stop.coords.lng,
+}));
 ---
 
 <div
   data-sala-map
   data-lat={SALA.coords.lat}
   data-lng={SALA.coords.lng}
-  data-zoom={SALA.coords.zoom}
+  data-zoom={SALA.coords.maxZoom}
   data-style-light={SALA.styles.light}
   data-style-dark={SALA.styles.dark}
   data-marker-color="#4c5c96"
   data-locale={JSON.stringify(uiStrings)}
   data-popup={JSON.stringify(popup)}
+  data-transit={JSON.stringify(transit)}
   role="region"
   aria-label={t('sala.where.mapLabel')}
   class="relative aspect-[4/3] w-full overflow-hidden rounded-[5px] border-2 border-hairline bg-surface-raised sm:aspect-[3/2]"
@@ -77,6 +88,7 @@ const popup = {
     const init = async () => {
       const maplibregl = await import('maplibre-gl');
       maplibregl.setWorkerUrl(workerUrl);
+      const maxZoom = Number(data.zoom);
 
       const popupContent = JSON.parse(data.popup ?? '{}') as {
         title: string;
@@ -87,7 +99,7 @@ const popup = {
         container: el,
         style: styleFor(theme()),
         center,
-        zoom: Number(data.zoom),
+        zoom: maxZoom,
         locale: JSON.parse(data.locale ?? '{}'),
         attributionControl: { compact: true },
         // Ctrl/⌘ + scroll, or two fingers on touch: the map never takes over
@@ -112,7 +124,7 @@ const popup = {
         new maplibregl.GeolocateControl({
           trackUserLocation: false,
           showAccuracyCircle: false,
-          fitBoundsOptions: { maxZoom: Number(data.zoom) },
+          fitBoundsOptions: { maxZoom },
         }),
         'top-right',
       );
@@ -143,6 +155,44 @@ const popup = {
         )
         .addTo(map)
         .togglePopup();
+
+      // Transit dots: plain buttons, so they are tabbable and carry a name.
+      const transit = JSON.parse(data.transit ?? '[]') as {
+        label: string;
+        lat: number;
+        lng: number;
+      }[];
+      const bounds = new maplibregl.LngLatBounds(center, center);
+
+      for (const stop of transit) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'sala-map-transit';
+        dot.title = stop.label;
+        dot.setAttribute('aria-label', stop.label);
+
+        const text = document.createElement('p');
+        text.className = 'sala-map-popup-line';
+        text.textContent = stop.label;
+
+        new maplibregl.Marker({ element: dot })
+          .setLngLat([stop.lng, stop.lat])
+          .setPopup(
+            new maplibregl.Popup({
+              offset: 14,
+              maxWidth: '16em',
+              focusAfterOpen: false,
+            }).setDOMContent(text),
+          )
+          .addTo(map);
+
+        bounds.extend([stop.lng, stop.lat]);
+      }
+
+      // Fit sala + stops. No animation: the map appears mid-scroll.
+      if (!bounds.isEmpty()) {
+        map.fitBounds(bounds, { padding: 48, maxZoom, duration: 0 });
+      }
 
       let active = theme();
       new MutationObserver(() => {
@@ -260,6 +310,16 @@ const popup = {
     margin: 0 0 0.4em;
     padding-right: 1.2em;
     text-transform: uppercase;
+  }
+
+  [data-sala-map] :global(.sala-map-transit) {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--ink);
+    cursor: pointer;
   }
 
   [data-sala-map] :global(.sala-map-popup-line) {
